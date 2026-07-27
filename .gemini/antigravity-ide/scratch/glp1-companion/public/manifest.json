@@ -1,0 +1,21 @@
+{
+  "name": "GLP-1 Companion - Protocolo & Rotação",
+  "short_name": "GLP-1 Companion",
+  "description": "Aplicativo PWA para acompanhamento de tratamento GLP-1, rotação de locais de aplicação e nutrição anti-sarcopenia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "icons": [
+    {
+      "src": "pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
