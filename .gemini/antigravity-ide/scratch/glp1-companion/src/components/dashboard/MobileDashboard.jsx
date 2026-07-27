@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Home, MapPin, UtensilsCrossed, FileText, Lock, FileSpreadsheet } from 'lucide-react';
 import { HeaderStatus } from './HeaderStatus';
 import { NextDoseCard } from './NextDoseCard';
@@ -10,8 +10,10 @@ import { BodyMapSVG } from '../body-map/BodyMapSVG';
 import { SiteHistoryModal } from '../body-map/SiteHistoryModal';
 import { DownloadMedicalReportButton } from '../reports/MedicalReportPDF';
 import { PaywallModal } from '../paywall/PaywallModal';
+import { NotificationModal } from './NotificationModal';
 import { useAppStore } from '../../store/useAppStore';
 import { calculateSiteStatuses } from '../../utils/bodySiteRotation';
+import { checkAndNotifyNextDose, checkAndNotifyWaterIntake } from '../../services/notificationService';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 
@@ -26,17 +28,30 @@ export function MobileDashboard() {
     paywallOpen,
     setPaywallOpen,
     restartOnboarding,
+    notificationSettings,
   } = useAppStore();
 
   const [activeTab, setActiveTab] = useState('home');
   const [selectedSite, setSelectedSite] = useState(null);
   const [siteModalOpen, setSiteModalOpen] = useState(false);
+  const [notificationModalOpen, setNotificationModalOpen] = useState(false);
 
   const { sites, recommendedSite } = calculateSiteStatuses(injections);
   const lastInjection = injections[0];
   const todayDate = new Date().toISOString().split('T')[0];
   const todayLog = dailyLogs.find(l => l.log_date === todayDate) || dailyLogs[0];
   const isPremium = userProfile.isPremium;
+
+  useEffect(() => {
+    if (notificationSettings?.enabled) {
+      if (notificationSettings.reminderDose) {
+        checkAndNotifyNextDose(lastInjection, userProfile.injectionIntervalDays || 7);
+      }
+      if (notificationSettings.reminderWater && todayLog) {
+        checkAndNotifyWaterIntake(todayLog.water_consumed_ml || 0, userProfile.dailyWaterTargetMl || 2500);
+      }
+    }
+  }, [notificationSettings, lastInjection, todayLog, userProfile]);
 
   const handleSelectSite = (site) => {
     setSelectedSite(site);
@@ -54,7 +69,7 @@ export function MobileDashboard() {
         profile={userProfile}
         lastInjection={lastInjection}
         onOpenPaywall={() => setPaywallOpen(true)}
-        onRestartOnboarding={restartOnboarding}
+        onOpenNotifications={() => setNotificationModalOpen(true)}
       />
 
       {/* Dynamic Screen View per Tab */}
@@ -302,6 +317,11 @@ export function MobileDashboard() {
       <PaywallModal
         isOpen={paywallOpen}
         onClose={() => setPaywallOpen(false)}
+      />
+
+      <NotificationModal
+        isOpen={notificationModalOpen}
+        onClose={() => setNotificationModalOpen(false)}
       />
     </div>
   );

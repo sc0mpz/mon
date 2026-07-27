@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AuthModal } from './components/auth/AuthModal';
-import { OnboardingWelcomePage } from './components/onboarding/OnboardingWelcomePage';
+import { LandingQuizPage } from './components/landing/LandingQuizPage';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow';
 import { MobileDashboard } from './components/dashboard/MobileDashboard';
 import { useAppStore } from './store/useAppStore';
@@ -30,11 +30,11 @@ function AppContent() {
     return <AuthModal onClose={() => setShowAuthModal(false)} />;
   }
 
-  // 2. If NOT authenticated & NOT started wizard: Show High-Converting Onboarding Welcome Page
+  // 2. If NOT authenticated & NOT started wizard: Show High-Converting Landing Page with Interactive Quiz
   if (!user && !isOnboarded) {
     if (!showWizard) {
       return (
-        <OnboardingWelcomePage
+        <LandingQuizPage
           onStartWizard={() => setShowWizard(true)}
           onLoginClick={() => setShowAuthModal(true)}
         />

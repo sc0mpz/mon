@@ -69,9 +69,25 @@ export const useAppStore = create((set, get) => ({
   userProfile: defaultProfile,
   injections: defaultInjections,
   dailyLogs: defaultDailyLogs,
-  isOnboarded: true,
+  isOnboarded: false,
   onboardingStep: 1,
   paywallOpen: false,
+  notificationSettings: {
+    enabled: typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted',
+    reminderDose: true,
+    reminderWater: true,
+  },
+
+  setNotificationEnabled: (enabled) => set((state) => ({
+    notificationSettings: { ...state.notificationSettings, enabled }
+  })),
+
+  toggleNotificationSetting: (key) => set((state) => ({
+    notificationSettings: {
+      ...state.notificationSettings,
+      [key]: !state.notificationSettings[key],
+    }
+  })),
 
   setOnboardingStep: (step) => set({ onboardingStep: step }),
 

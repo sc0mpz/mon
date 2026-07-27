@@ -1,9 +1,12 @@
 import React from 'react';
-import { Pill, Bell, Crown, RefreshCw } from 'lucide-react';
+import { Pill, Bell, Crown, LogOut } from 'lucide-react';
 import { calculateCycleDay } from '../../utils/glp1Calculators';
+import { useAppStore } from '../../store/useAppStore';
 
-export function HeaderStatus({ profile, lastInjection, onOpenPaywall, onRestartOnboarding }) {
+export function HeaderStatus({ profile, lastInjection, onOpenPaywall, onOpenNotifications }) {
   const cycleDay = calculateCycleDay(lastInjection?.applied_at);
+  const { notificationSettings, restartOnboarding } = useAppStore();
+  const isNotificationActive = notificationSettings?.enabled;
 
   return (
     <header className="flex items-center justify-between py-2 px-1 mb-2">
@@ -28,7 +31,7 @@ export function HeaderStatus({ profile, lastInjection, onOpenPaywall, onRestartO
         </div>
       </div>
 
-      {/* Medicamento Pill & Notificações */}
+      {/* Medicamento Pill & Notificações & Ver Landing */}
       <div className="flex items-center gap-2">
         <button
           onClick={onOpenPaywall}
@@ -39,11 +42,22 @@ export function HeaderStatus({ profile, lastInjection, onOpenPaywall, onRestartO
         </button>
 
         <button
-          onClick={onRestartOnboarding}
-          title="Reiniciar Onboarding"
-          className="w-9 h-9 rounded-full bg-slate-900/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all active:scale-95"
+          onClick={onOpenNotifications}
+          title="Notificações & Lembretes"
+          className="relative w-9 h-9 rounded-full bg-slate-900/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all active:scale-95"
         >
-          <Bell className="w-4 h-4" />
+          <Bell className={`w-4 h-4 ${isNotificationActive ? 'text-emerald-400' : 'text-slate-400'}`} />
+          {isNotificationActive && (
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-400 rounded-full ring-2 ring-[#090D16]" />
+          )}
+        </button>
+
+        <button
+          onClick={restartOnboarding}
+          title="Sair / Ver Landing Page"
+          className="w-9 h-9 rounded-full bg-slate-900/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-slate-400 hover:text-rose-400 transition-all active:scale-95"
+        >
+          <LogOut className="w-4 h-4" />
         </button>
       </div>
     </header>
