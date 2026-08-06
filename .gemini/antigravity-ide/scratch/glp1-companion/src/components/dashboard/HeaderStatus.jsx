@@ -9,33 +9,34 @@ export function HeaderStatus({ profile, lastInjection, onOpenPaywall, onOpenNoti
   const isNotificationActive = notificationSettings?.enabled !== false;
 
   return (
-    <header className="flex items-center justify-between py-3.5 px-1 mb-3">
-      {/* Avatar Circle + Greeting */}
-      <div className="flex items-center gap-3">
+    <header className="flex items-center justify-between py-3 px-1 mb-4">
+      {/* Left: Avatar pill container */}
+      <div className="bg-white rounded-full p-1 flex items-center gap-2 pr-3 shadow-sm border-none">
         <div className="relative">
-          <div className="w-11 h-11 rounded-full bg-[#E2F1D8] text-slate-900 font-extrabold text-sm flex items-center justify-center shadow-sm">
+          <div className="w-9 h-9 rounded-full bg-[#E2F1D8] text-slate-900 font-extrabold text-sm flex items-center justify-center">
             {profile.fullName ? profile.fullName.charAt(0) : 'A'}
           </div>
           {profile.isPremium && (
-            <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#FDF0A6] rounded-full flex items-center justify-center ring-2 ring-white shadow-sm">
-              <Crown className="w-2.5 h-2.5 text-slate-900 fill-current" />
+            <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-[#FDF0A6] rounded-full flex items-center justify-center ring-2 ring-white shadow-sm">
+              <Crown className="w-2 h-2 text-slate-900 fill-current" />
             </span>
           )}
         </div>
 
         <div>
-          <h2 className="text-base font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-xs font-extrabold text-slate-900 tracking-tight leading-tight">
             Olá, {profile.fullName ? profile.fullName.split(' ')[0] : 'Usuário'}!
           </h2>
-          <p className="text-xs font-medium text-slate-400">{cycleDay}</p>
+          <p className="text-[10px] font-medium text-slate-400 leading-tight">{cycleDay}</p>
         </div>
       </div>
 
-      {/* Action Controls: Search Icon + Notification Bell with Red Dot */}
+      {/* Right: Search & Bell icons in bg-white p-2.5 rounded-full shadow-sm buttons */}
       <div className="flex items-center gap-2">
         <button
+          type="button"
           onClick={onOpenPaywall}
-          className="bg-[#FDF0A6] text-slate-900 font-extrabold px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 hover:brightness-95 transition-all active:scale-95 shadow-sm"
+          className="bg-[#FDF0A6] text-slate-900 font-extrabold px-3 py-1.5 rounded-full text-xs flex items-center gap-1 hover:brightness-95 transition-all shadow-sm"
         >
           <Pill className="w-3.5 h-3.5 text-slate-900 fill-slate-900/20" />
           <span>{profile.currentMedication || 'GLP-1'} {profile.currentDoseMg || '5.0'}mg</span>
@@ -44,7 +45,7 @@ export function HeaderStatus({ profile, lastInjection, onOpenPaywall, onOpenNoti
         <button
           type="button"
           aria-label="Buscar"
-          className="w-9 h-9 rounded-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.03)] flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all active:scale-95"
+          className="bg-white p-2.5 rounded-full shadow-sm text-slate-700 hover:text-slate-900 transition-all flex items-center justify-center"
         >
           <Search className="w-4 h-4 text-slate-700" />
         </button>
@@ -53,7 +54,7 @@ export function HeaderStatus({ profile, lastInjection, onOpenPaywall, onOpenNoti
           type="button"
           onClick={onOpenNotifications}
           aria-label="Notificações"
-          className="relative w-9 h-9 rounded-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.03)] flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all active:scale-95"
+          className="relative bg-white p-2.5 rounded-full shadow-sm text-slate-700 hover:text-slate-900 transition-all flex items-center justify-center"
         >
           <Bell className="w-4 h-4 text-slate-700" />
           {isNotificationActive && (
@@ -65,7 +66,7 @@ export function HeaderStatus({ profile, lastInjection, onOpenPaywall, onOpenNoti
           type="button"
           onClick={restartOnboarding}
           title="Sair / Ver Landing Page"
-          className="w-9 h-9 rounded-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.03)] flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-slate-50 transition-all active:scale-95"
+          className="bg-white p-2.5 rounded-full shadow-sm text-slate-400 hover:text-rose-600 transition-all flex items-center justify-center"
         >
           <LogOut className="w-4 h-4" />
         </button>
@@ -73,4 +74,5 @@ export function HeaderStatus({ profile, lastInjection, onOpenPaywall, onOpenNoti
     </header>
   );
 }
+
 

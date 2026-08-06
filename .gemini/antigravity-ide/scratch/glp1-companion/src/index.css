@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-[#F6F7F2] text-slate-900 antialiased font-sans selection:bg-[#FDF0A6] selection:text-slate-900;
+    @apply bg-[#F4F5F0] text-slate-900 antialiased font-sans selection:bg-[#FDF0A6] selection:text-slate-900;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
@@ -22,7 +22,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F6F7F2;
+  background: #F4F5F0;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -33,4 +33,5 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94A3B8;
 }
+
 

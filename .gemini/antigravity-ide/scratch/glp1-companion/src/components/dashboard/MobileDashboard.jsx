@@ -63,7 +63,7 @@ export function MobileDashboard() {
   };
 
   return (
-    <div className="max-w-md mx-auto min-h-screen bg-[#F6F7F2] text-slate-900 relative pb-32 shadow-2xl border-x border-slate-200/50 overflow-x-hidden px-4 pt-3">
+    <div className="max-w-[414px] mx-auto min-h-screen bg-[#F4F5F0] text-slate-900 relative pb-28 overflow-x-hidden px-4 pt-3">
       {/* Top Header Bar */}
       <HeaderStatus
         profile={userProfile}
@@ -73,23 +73,20 @@ export function MobileDashboard() {
       />
 
       {/* Dynamic Screen View per Tab */}
-      <main className="space-y-4 pt-1 animate-fade-in pb-32">
-        {/* ABA 1: INÍCIO */}
+      <main className="space-y-4 pt-1 animate-fade-in pb-28">
+        {/* ABA 1: INÍCIO (3-BLOCK CLEAN LAYOUT) */}
         {activeTab === 'home' && (
-          <div className="space-y-4 pb-32">
-            {/* Top Card (Aqua #D2F1F4): Main Progress Metric 91% + Countdown */}
+          <div className="space-y-4 pb-28">
+            {/* BLOCK 1: Top Hero Card (Solid Aqua #D2F1F4) */}
             <NextDoseCard
               lastInjection={lastInjection}
-              recommendedSite={recommendedSite}
-              isPremium={isPremium}
               onLogDoseClick={handleLogRecommendedDose}
-              onOpenPaywall={() => setPaywallOpen(true)}
             />
 
-            {/* Mid Row Split Cards (White #FFFFFF): Current Weight + Half-Life Level */}
-            <div className="grid grid-cols-2 gap-3">
-              {/* Card 1: Current Weight */}
-              <div className="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] rounded-[32px] p-4 flex flex-col justify-between space-y-2 border-none">
+            {/* BLOCK 2: Middle Row (Asymmetric 2-Column Grid) */}
+            <div className="grid grid-cols-2 gap-3 mb-4">
+              {/* Left Box: Peso Atual */}
+              <div className="bg-white rounded-[28px] p-5 shadow-sm border-none flex flex-col justify-between space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Peso Atual</span>
                   <button type="button" className="p-1.5 rounded-full bg-[#F4F5F0] text-slate-700 hover:bg-slate-200 transition-all">
@@ -98,29 +95,17 @@ export function MobileDashboard() {
                 </div>
                 <div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-xl font-extrabold tracking-tight text-slate-900">{userProfile.currentWeightKg || '78.5'}</span>
+                    <span className="text-2xl font-extrabold tracking-tight text-slate-900">{userProfile.currentWeightKg || '78.5'}</span>
                     <span className="text-xs font-bold text-slate-400">kg</span>
                   </div>
                   <span className="text-[10px] font-bold text-emerald-600 flex items-center gap-0.5 mt-0.5">
                     <TrendingDown className="w-3 h-3" /> -1.2kg esta semana
                   </span>
                 </div>
-                {/* Mini Sparkline SVG */}
-                <div className="h-6 w-full pt-1">
-                  <svg className="w-full h-full overflow-visible" viewBox="0 0 100 24">
-                    <path
-                      d="M 0 18 Q 25 14, 50 10 T 100 4"
-                      fill="none"
-                      stroke="#0D9488"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </div>
               </div>
 
-              {/* Card 2: Today's Half-Life Level */}
-              <div className="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] rounded-[32px] p-4 flex flex-col justify-between space-y-2 border-none">
+              {/* Right Box: Nível Meia-Vida */}
+              <div className="bg-white rounded-[28px] p-5 shadow-sm border-none flex flex-col justify-between space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Nível Meia-Vida</span>
                   <button type="button" className="p-1.5 rounded-full bg-[#F4F5F0] text-slate-700 hover:bg-slate-200 transition-all">
@@ -129,63 +114,37 @@ export function MobileDashboard() {
                 </div>
                 <div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-xl font-extrabold tracking-tight text-slate-900">3.8</span>
+                    <span className="text-2xl font-extrabold tracking-tight text-slate-900">3.8</span>
                     <span className="text-xs font-bold text-slate-400">mg</span>
                   </div>
                   <span className="text-[10px] font-extrabold text-[#0D9488] flex items-center gap-0.5 mt-0.5">
-                    <Zap className="w-3 h-3" /> 76% Ativo (Fase Plana)
+                    <Zap className="w-3 h-3" /> 76% Ativo
                   </span>
-                </div>
-                {/* Mini Sparkline SVG */}
-                <div className="h-6 w-full pt-1">
-                  <svg className="w-full h-full overflow-visible" viewBox="0 0 100 24">
-                    <path
-                      d="M 0 4 Q 25 6, 50 14 T 100 20"
-                      fill="none"
-                      stroke="#0D9488"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
                 </div>
               </div>
             </div>
 
-            <ReliefCard todayLog={todayLog} />
-
-            {/* Bottom Card (Pistachio #E2F1D8): Nutrition & Muscle Retention */}
+            {/* BLOCK 3: Bottom Nutrition Card (Solid Pistachio #E2F1D8) */}
             <AntiSarcopeniaTracker
               profile={userProfile}
               todayLog={todayLog}
               onAddNutrition={addNutrition}
               onOpenPaywall={() => setPaywallOpen(true)}
             />
-
-            <QuickCheckIn
-              todayLog={todayLog}
-              isPremium={isPremium}
-              onSaveCheckIn={logDailyCheckIn}
-              onOpenPaywall={() => setPaywallOpen(true)}
-            />
-
-            <HalfLifeChart
-              profile={userProfile}
-              lastInjection={lastInjection}
-              onOpenPaywall={() => setPaywallOpen(true)}
-            />
           </div>
         )}
 
+
         {/* ABA 2: MAPA CORPORAL */}
         {activeTab === 'map' && (
-          <div className="space-y-4 pb-32">
+          <div className="space-y-4 pb-28">
             <BodyMapSVG
               sitesStatus={sites}
               onSelectSite={handleSelectSite}
             />
 
             {isPremium ? (
-              <Card className="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] rounded-[32px] p-5 flex items-center justify-between">
+              <Card className="bg-white shadow-[0_12px_24px_rgba(0,0,0,0.03)] rounded-[32px] p-5 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0D9488] block">
                     Local Recomendado
@@ -201,7 +160,7 @@ export function MobileDashboard() {
             ) : (
               <Card
                 onClick={() => setPaywallOpen(true)}
-                className="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] rounded-[32px] p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50/80 transition-all"
+                className="bg-white shadow-[0_12px_24px_rgba(0,0,0,0.03)] rounded-[32px] p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50/80 transition-all"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="p-2.5 rounded-full bg-[#F4F5F0] text-slate-600 flex-shrink-0">
@@ -226,7 +185,7 @@ export function MobileDashboard() {
 
         {/* ABA 3: NUTRIÇÃO */}
         {activeTab === 'nutrition' && (
-          <div className="space-y-4 pb-32">
+          <div className="space-y-4 pb-28">
             <AntiSarcopeniaTracker
               profile={userProfile}
               todayLog={todayLog}
@@ -235,7 +194,7 @@ export function MobileDashboard() {
             />
 
             {/* Vertical Capsule Progress Charts */}
-            <Card className="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] rounded-[32px] p-5 space-y-4">
+            <Card className="bg-white shadow-[0_12px_24px_rgba(0,0,0,0.03)] rounded-[32px] p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">
@@ -272,7 +231,7 @@ export function MobileDashboard() {
               </div>
             </Card>
 
-            <Card className="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] rounded-[32px] p-5 space-y-1.5">
+            <Card className="bg-white shadow-[0_12px_24px_rgba(0,0,0,0.03)] rounded-[32px] p-5 space-y-1.5">
               <h4 className="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Diretriz Nutricional GLP-1</h4>
               <p className="text-xs text-slate-600 font-medium leading-relaxed">
                 A meta diária de 1,3g de proteína por kg de peso corporal é recomendada para pacientes em tratamento com análogos de GLP-1 para prevenção da sarcopenia e preservação musculoesquelética.
@@ -283,9 +242,9 @@ export function MobileDashboard() {
 
         {/* ABA 4: RELATÓRIO & PERFIL */}
         {activeTab === 'report' && (
-          <div className="space-y-4 pb-32">
+          <div className="space-y-4 pb-28">
             {/* Card 1: Perfil do Paciente */}
-            <Card className="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] rounded-[32px] p-5 space-y-3">
+            <Card className="bg-white shadow-[0_12px_24px_rgba(0,0,0,0.03)] rounded-[32px] p-5 space-y-3">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-full bg-[#E2F1D8] text-slate-900 font-extrabold flex items-center justify-center text-sm shadow-sm">
                   {userProfile.fullName ? userProfile.fullName.charAt(0) : 'A'}
@@ -295,21 +254,10 @@ export function MobileDashboard() {
                   <p className="text-xs font-medium text-slate-400">{userProfile.gender} • {userProfile.heightCm}cm • {userProfile.currentWeightKg}kg</p>
                 </div>
               </div>
-
-              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-xs">
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Medicação</span>
-                  <span className="font-extrabold text-[#0D9488]">{userProfile.currentMedication} {userProfile.currentDoseMg}mg</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Meta de Peso</span>
-                  <span className="font-extrabold text-slate-900">{userProfile.targetWeightKg} kg</span>
-                </div>
-              </div>
             </Card>
 
             {/* Card 2: Prévia do Relatório PDF */}
-            <Card className="bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] rounded-[32px] p-5 space-y-3 relative overflow-hidden">
+            <Card className="bg-white shadow-[0_12px_24px_rgba(0,0,0,0.03)] rounded-[32px] p-5 space-y-3 relative overflow-hidden">
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-[11px] font-extrabold tracking-wider uppercase text-[#0D9488] block mb-0.5">
@@ -318,43 +266,6 @@ export function MobileDashboard() {
                   <h4 className="font-extrabold text-slate-900 text-sm">Relatório Completo em PDF:</h4>
                 </div>
                 <FileSpreadsheet className="w-5 h-5 text-[#0D9488]" />
-              </div>
-
-              <div className="grid grid-cols-3 gap-2 bg-[#F4F5F0] p-3 rounded-2xl text-center divide-x divide-slate-200">
-                <div>
-                  <span className="text-[9px] text-slate-400 font-bold uppercase block">Adesão</span>
-                  <span className="text-xs font-extrabold text-slate-900">100% (4/4)</span>
-                </div>
-                <div>
-                  <span className="text-[9px] text-slate-400 font-bold uppercase block">Locais</span>
-                  <span className="text-xs font-extrabold text-slate-900">3 Quadrantes</span>
-                </div>
-                <div>
-                  <span className="text-[9px] text-slate-400 font-bold uppercase block">Sintomas</span>
-                  <span className="text-xs font-extrabold text-slate-700">Leve (D+1)</span>
-                </div>
-              </div>
-
-              <div className="relative rounded-2xl overflow-hidden bg-[#F4F5F0] p-3.5 space-y-2">
-                <div className="filter blur-[3px] opacity-40 select-none pointer-events-none space-y-1.5 text-[10px]">
-                  <div className="flex justify-between font-bold text-slate-700 border-b border-slate-200 pb-1">
-                    <span>Data Aplicação</span>
-                    <span>Dose / Medicamento</span>
-                    <span>Local Quadrante</span>
-                  </div>
-                  <div className="flex justify-between text-slate-500 font-medium">
-                    <span>24/07/2026</span>
-                    <span>Mounjaro 5.0mg</span>
-                    <span>Abdômen Sup. Dir.</span>
-                  </div>
-                </div>
-
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/90">
-                  <div className="p-2 rounded-full bg-[#E2F1D8] text-slate-900 mb-1 shadow-sm">
-                    <Lock className="w-4 h-4" />
-                  </div>
-                  <span className="text-xs font-extrabold text-slate-900">Relatório Clínico Pró</span>
-                </div>
               </div>
             </Card>
 
@@ -371,60 +282,58 @@ export function MobileDashboard() {
       </main>
 
       {/* Floating Pill Navigation Bar (Component Spec 4) */}
-      <div className="fixed bottom-4 left-0 right-0 max-w-md mx-auto z-50 pointer-events-none px-6">
-        <nav className="bg-white/90 backdrop-blur-md rounded-full shadow-lg p-2 flex justify-around items-center border border-slate-100/50 pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => setActiveTab('home')}
-            className={`flex items-center justify-center p-2.5 transition-all rounded-full ${
-              activeTab === 'home'
-                ? 'bg-[#FDF0A6] text-slate-900 shadow-sm font-extrabold scale-105'
-                : 'text-slate-400 hover:text-slate-700'
-            }`}
-            title="Início"
-          >
-            <Home className="w-5 h-5" />
-          </button>
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[85%] max-w-[360px] bg-white/90 backdrop-blur-md rounded-full shadow-xl border border-white/50 p-2 flex justify-around items-center z-50">
+        <button
+          type="button"
+          onClick={() => setActiveTab('home')}
+          className={`flex items-center justify-center transition-all ${
+            activeTab === 'home'
+              ? 'bg-[#FDF0A6] rounded-full p-3 text-slate-900 shadow-sm scale-105 font-extrabold'
+              : 'text-slate-400 hover:text-slate-700 p-2.5'
+          }`}
+          title="Início"
+        >
+          <Home className="w-5 h-5" />
+        </button>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab('map')}
-            className={`flex items-center justify-center p-2.5 transition-all rounded-full ${
-              activeTab === 'map'
-                ? 'bg-[#FDF0A6] text-slate-900 shadow-sm font-extrabold scale-105'
-                : 'text-slate-400 hover:text-slate-700'
-            }`}
-            title="Mapa"
-          >
-            <MapPin className="w-5 h-5" />
-          </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('map')}
+          className={`flex items-center justify-center transition-all ${
+            activeTab === 'map'
+              ? 'bg-[#FDF0A6] rounded-full p-3 text-slate-900 shadow-sm scale-105 font-extrabold'
+              : 'text-slate-400 hover:text-slate-700 p-2.5'
+          }`}
+          title="Mapa"
+        >
+          <MapPin className="w-5 h-5" />
+        </button>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab('nutrition')}
-            className={`flex items-center justify-center p-2.5 transition-all rounded-full ${
-              activeTab === 'nutrition'
-                ? 'bg-[#FDF0A6] text-slate-900 shadow-sm font-extrabold scale-105'
-                : 'text-slate-400 hover:text-slate-700'
-            }`}
-            title="Nutrição"
-          >
-            <UtensilsCrossed className="w-5 h-5" />
-          </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('nutrition')}
+          className={`flex items-center justify-center transition-all ${
+            activeTab === 'nutrition'
+              ? 'bg-[#FDF0A6] rounded-full p-3 text-slate-900 shadow-sm scale-105 font-extrabold'
+              : 'text-slate-400 hover:text-slate-700 p-2.5'
+          }`}
+          title="Nutrição"
+        >
+          <UtensilsCrossed className="w-5 h-5" />
+        </button>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab('report')}
-            className={`flex items-center justify-center p-2.5 transition-all rounded-full ${
-              activeTab === 'report'
-                ? 'bg-[#FDF0A6] text-slate-900 shadow-sm font-extrabold scale-105'
-                : 'text-slate-400 hover:text-slate-700'
-            }`}
-            title="Relatório"
-          >
-            <FileText className="w-5 h-5" />
-          </button>
-        </nav>
+        <button
+          type="button"
+          onClick={() => setActiveTab('report')}
+          className={`flex items-center justify-center transition-all ${
+            activeTab === 'report'
+              ? 'bg-[#FDF0A6] rounded-full p-3 text-slate-900 shadow-sm scale-105 font-extrabold'
+              : 'text-slate-400 hover:text-slate-700 p-2.5'
+          }`}
+          title="Relatório"
+        >
+          <FileText className="w-5 h-5" />
+        </button>
       </div>
 
       {/* Modals */}
@@ -447,4 +356,3 @@ export function MobileDashboard() {
     </div>
   );
 }
-

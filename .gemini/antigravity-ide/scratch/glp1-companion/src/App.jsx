@@ -55,11 +55,12 @@ function AppContent() {
 export default function App() {
   return (
     <AuthProvider>
-      <div className="min-h-screen bg-[#EEF0E5] text-slate-900 font-sans selection:bg-[#FDF0A6] selection:text-slate-900">
-        <div className="max-w-md mx-auto min-h-screen shadow-2xl border-x border-slate-200/50 bg-[#F6F7F2] relative">
+      <div className="min-h-screen bg-[#F4F5F0] text-slate-900 font-sans selection:bg-[#FDF0A6] selection:text-slate-900">
+        <div className="max-w-[414px] mx-auto min-h-screen bg-[#F4F5F0] shadow-2xl relative pb-28 border-x border-slate-200/50">
           <AppContent />
         </div>
       </div>
     </AuthProvider>
   );
 }
+
