@@ -7,26 +7,26 @@ export function StepDoseHistory({ data, onChange }) {
   return (
     <div className="space-y-4">
       <div className="text-center space-y-1">
-        <h2 className="text-2xl font-extrabold text-white tracking-tight">Última Aplicação Realizada</h2>
-        <p className="text-slate-400 text-xs">Necessário para iniciar o motor de rotação e descanso de 21 dias.</p>
+        <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Última Aplicação Realizada</h2>
+        <p className="text-slate-500 font-medium text-xs">Necessário para iniciar o motor de rotação e descanso de 21 dias.</p>
       </div>
 
       {/* Date Picker */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block">
+        <label className="text-xs font-extrabold text-slate-400 uppercase tracking-wider block">
           Data da Última Injeção
         </label>
         <input
           type="date"
           value={lastInjectionDate || ''}
           onChange={(e) => onChange({ lastInjectionDate: e.target.value })}
-          className="w-full bg-slate-950/60 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="w-full bg-white border-none rounded-full px-4 py-3 text-sm font-semibold text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FDF0A6]"
         />
       </div>
 
       {/* Body Zone Selector */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block">
+        <label className="text-xs font-extrabold text-slate-400 uppercase tracking-wider block">
           Local da Última Injeção
         </label>
         <div className="grid grid-cols-2 gap-2">
@@ -37,14 +37,14 @@ export function StepDoseHistory({ data, onChange }) {
                 key={site.id}
                 type="button"
                 onClick={() => onChange({ initialBodySite: site.id })}
-                className={`p-3 rounded-2xl text-xs font-bold border text-left transition-all ${
+                className={`p-3.5 rounded-[24px] text-xs font-bold text-left transition-all shadow-sm ${
                   isSelected
-                    ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-md'
-                    : 'bg-slate-950/60 text-slate-300 border-white/10 hover:border-slate-700'
+                    ? 'bg-[#E2F1D8] text-[#2D5B1E] font-extrabold ring-2 ring-[#2D5B1E]'
+                    : 'bg-white border border-slate-200/80 text-slate-800 hover:bg-slate-50'
                 }`}
               >
                 <span className="block truncate">{site.name}</span>
-                <span className={`text-[10px] ${isSelected ? 'text-slate-900' : 'text-slate-500'}`}>
+                <span className={`text-[10px] font-medium ${isSelected ? 'text-[#2D5B1E]' : 'text-slate-400'}`}>
                   {site.region}
                 </span>
               </button>

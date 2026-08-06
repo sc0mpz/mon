@@ -48,25 +48,25 @@ export function NotificationModal({ isOpen, onClose }) {
     <Modal isOpen={isOpen} onClose={onClose} title="Lembretes & Notificações">
       <div className="space-y-4 pt-1">
         {/* Status de Permissão */}
-        <Card className={`border ${isGranted ? 'bg-emerald-950/40 border-emerald-500/30' : 'bg-slate-900/80 border-amber-500/30'} space-y-3`}>
+        <div className={`p-4 rounded-2xl shadow-sm ${isGranted ? 'bg-[#E2F1D8] text-[#2D5B1E]' : 'bg-[#FFE5D9] text-[#7C2D12]'} space-y-3`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-2xl ${isGranted ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`}>
-                {isGranted ? <Bell className="w-5 h-5" /> : <BellOff className="w-5 h-5" />}
+              <div className="p-2.5 rounded-full bg-white/80 flex-shrink-0 shadow-sm">
+                {isGranted ? <Bell className="w-5 h-5 text-[#2D5B1E]" /> : <BellOff className="w-5 h-5 text-[#7C2D12]" />}
               </div>
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                  Permissão no Navegador
+                <span className="text-[10px] font-extrabold uppercase tracking-wider block opacity-75">
+                  Permissão do Navegador
                 </span>
-                <p className="text-sm font-bold text-white">
+                <p className="text-sm font-extrabold">
                   {isGranted ? 'Notificações Ativadas' : permission === 'denied' ? 'Permissão Bloqueada' : 'Permissão Pendente'}
                 </p>
               </div>
             </div>
 
             {isGranted ? (
-              <span className="text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Ativo
+              <span className="text-xs font-extrabold bg-white/80 px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#2D5B1E]" /> Ativo
               </span>
             ) : (
               <Button variant="primary" size="sm" onClick={handleRequestPermission}>
@@ -76,32 +76,32 @@ export function NotificationModal({ isOpen, onClose }) {
           </div>
 
           {!isGranted && permission === 'denied' && (
-            <p className="text-xs text-amber-300/90 flex items-start gap-1.5 pt-1 border-t border-amber-500/20">
+            <p className="text-xs font-semibold flex items-start gap-1.5 pt-2 border-t border-black/10">
               <ShieldAlert className="w-4 h-4 flex-shrink-0 mt-0.5" />
               <span>As notificações foram bloqueadas no navegador. Clique no ícone de cadeado na barra de endereço para permitir.</span>
             </p>
           )}
-        </Card>
+        </div>
 
         {/* Toggles de Configuração de Lembretes */}
         <div className="space-y-2">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Configuração de Alertas</h4>
+          <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">Configuração de Alertas</h4>
 
           {/* Lembrete de Dose */}
-          <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between">
+          <div className="bg-[#F6F7F2] rounded-2xl p-3.5 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
+              <div className="p-2.5 rounded-full bg-[#E2F1D8] text-[#2D5B1E] shadow-sm">
                 <Syringe className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-xs font-bold text-white block">Dia da Injeção Semanal</span>
-                <span className="text-[11px] text-slate-400 block">Alertar no dia da aplicação e na véspera</span>
+                <span className="text-xs font-extrabold text-slate-900 block">Dia da Injeção Semanal</span>
+                <span className="text-[11px] font-medium text-slate-500 block">Alertar no dia da aplicação e na véspera</span>
               </div>
             </div>
             <button
               onClick={() => toggleNotificationSetting('reminderDose')}
               className={`w-11 h-6 rounded-full transition-colors relative p-0.5 ${
-                notificationSettings.reminderDose ? 'bg-emerald-500' : 'bg-slate-800'
+                notificationSettings.reminderDose ? 'bg-[#2D5B1E]' : 'bg-slate-300'
               }`}
             >
               <div
@@ -113,20 +113,20 @@ export function NotificationModal({ isOpen, onClose }) {
           </div>
 
           {/* Lembrete de Água */}
-          <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between">
+          <div className="bg-[#F6F7F2] rounded-2xl p-3.5 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400">
+              <div className="p-2.5 rounded-full bg-[#D2F1F4] text-[#134E4A] shadow-sm">
                 <Droplets className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-xs font-bold text-white block">Lembrete de Hidratação Diária</span>
-                <span className="text-[11px] text-slate-400 block">Avisar se o consumo de água estiver abaixo da meta</span>
+                <span className="text-xs font-extrabold text-slate-900 block">Lembrete de Hidratação Diária</span>
+                <span className="text-[11px] font-medium text-slate-500 block">Avisar se o consumo de água estiver abaixo da meta</span>
               </div>
             </div>
             <button
               onClick={() => toggleNotificationSetting('reminderWater')}
               className={`w-11 h-6 rounded-full transition-colors relative p-0.5 ${
-                notificationSettings.reminderWater ? 'bg-cyan-500' : 'bg-slate-800'
+                notificationSettings.reminderWater ? 'bg-[#0D9488]' : 'bg-slate-300'
               }`}
             >
               <div

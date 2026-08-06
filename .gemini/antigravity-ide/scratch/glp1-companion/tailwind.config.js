@@ -7,6 +7,11 @@ export default {
   theme: {
     extend: {
       colors: {
+        canvas: '#F6F7F2',
+        skyAqua: '#D2F1F4',
+        pistachioMatcha: '#E2F1D8',
+        butterYellow: '#FDF0A6',
+        creamWhite: '#F4F5F0',
         slate: {
           850: '#111c30',
           900: '#0f172a',
@@ -26,3 +31,4 @@ export default {
   },
   plugins: [],
 }
+

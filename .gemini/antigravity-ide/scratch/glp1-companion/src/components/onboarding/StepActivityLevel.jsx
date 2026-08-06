@@ -13,8 +13,8 @@ export function StepActivityLevel({ value, onChange }) {
   return (
     <div className="space-y-4">
       <div className="text-center space-y-1">
-        <h2 className="text-2xl font-extrabold text-white tracking-tight">Qual seu nível de atividade física?</h2>
-        <p className="text-slate-400 text-xs">Utilizado para ajustar o gasto calórico e meta proteica exata.</p>
+        <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Qual seu nível de atividade física?</h2>
+        <p className="text-slate-500 font-medium text-xs">Utilizado para ajustar o gasto calórico e meta proteica exata.</p>
       </div>
 
       <div className="space-y-2.5 pt-1">
@@ -24,20 +24,20 @@ export function StepActivityLevel({ value, onChange }) {
             <Card
               key={act.id}
               onClick={() => onChange(act.id)}
-              className={`relative cursor-pointer transition-all p-3.5 ${
+              className={`relative cursor-pointer transition-all p-4 rounded-[28px] shadow-sm ${
                 isSelected
-                  ? 'border-emerald-400 bg-slate-800 ring-2 ring-emerald-400/80 shadow-lg shadow-emerald-500/20'
-                  : 'hover:border-slate-700'
+                  ? 'border-[#2D5B1E] bg-[#E2F1D8]/40 ring-2 ring-[#2D5B1E]'
+                  : 'bg-white border-slate-200/80 hover:border-slate-300'
               }`}
             >
               <div className="flex items-center gap-3">
                 <span className="text-2xl flex-shrink-0">{act.emoji}</span>
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-bold text-white text-sm">{act.title}</h4>
-                  <p className="text-[11px] text-slate-400 leading-tight">{act.desc}</p>
+                  <h4 className="font-extrabold text-slate-900 text-sm">{act.title}</h4>
+                  <p className="text-[11px] text-slate-500 font-medium leading-tight">{act.desc}</p>
                 </div>
                 <div className={`w-5 h-5 rounded-full border flex items-center justify-center transition-all flex-shrink-0 ${
-                  isSelected ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-slate-700'
+                  isSelected ? 'bg-[#E2F1D8] border-[#2D5B1E] text-[#2D5B1E] font-bold' : 'border-slate-300'
                 }`}>
                   {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                 </div>

@@ -4,11 +4,12 @@ export function Card({ children, className = '', onClick, hover = false }) {
   return (
     <div
       onClick={onClick}
-      className={`bg-slate-900/60 backdrop-blur-md border border-white/10 rounded-3xl p-5 shadow-2xl transition-all duration-300 ${
-        hover ? 'hover:border-emerald-500/40 hover:bg-slate-900/80 cursor-pointer active:scale-[0.98]' : ''
+      className={`bg-white shadow-[0_10px_30px_rgba(0,0,0,0.03)] rounded-[32px] border-none p-5 transition-all duration-200 ${
+        hover ? 'hover:shadow-[0_15px_40px_rgba(0,0,0,0.06)] cursor-pointer active:scale-[0.99]' : ''
       } ${className}`}
     >
       {children}
     </div>
   );
 }
+

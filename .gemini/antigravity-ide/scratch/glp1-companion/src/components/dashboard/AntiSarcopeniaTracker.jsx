@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Dumbbell, Droplets, Lightbulb, Sparkles, Lock } from 'lucide-react';
+import { Dumbbell, Droplets, Lightbulb, Sparkles, Lock, Plus, ChevronDown } from 'lucide-react';
 import { Card } from '../ui/Card';
 import { SmartProteinModal } from './SmartProteinModal';
 
 export function AntiSarcopeniaTracker({ profile, todayLog, onAddNutrition, onOpenPaywall }) {
   const [proteinModalOpen, setProteinModalOpen] = useState(false);
+  const [selectedDay, setSelectedDay] = useState('Hoje');
   const isPremium = profile.isPremium;
 
   const proteinTarget = profile.dailyProteinTargetG || 100;
@@ -36,123 +37,142 @@ export function AntiSarcopeniaTracker({ profile, todayLog, onAddNutrition, onOpe
   };
 
   return (
-    <Card className="bg-slate-900/60 border-white/10 space-y-4">
+    <div className="bg-[#E2F1D8] text-slate-900 rounded-[32px] p-5 space-y-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-none relative">
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-[11px] font-semibold tracking-wider uppercase text-emerald-400 block mb-0.5">
-            Nutrição Anti-Sarcopenia
-          </span>
-          <h3 className="text-xl font-bold tracking-tight text-white">Preservação de Massa Magra</h3>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 block mb-0.5">
+              Preservação Muscular
+            </span>
+            {/* Pill-shaped selector button: Today ∨ */}
+            <button
+              type="button"
+              className="bg-white/80 hover:bg-white text-slate-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm transition-all"
+            >
+              <span>{selectedDay} ∨</span>
+            </button>
+          </div>
+          <h3 className="text-lg font-extrabold tracking-tight text-slate-900">Nutrição Anti-Sarcopenia</h3>
         </div>
 
         {/* Botão Registrar Alimento Inteligente */}
         <button
           onClick={handleOpenLog}
-          className={`px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 shadow-md ${
+          className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition-all active:scale-95 shadow-sm ${
             isPremium
-              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shadow-emerald-500/10'
-              : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+              ? 'bg-[#FDF0A6] text-slate-900 hover:brightness-95'
+              : 'bg-white/90 text-slate-800 hover:bg-white'
           }`}
         >
-          {isPremium ? <Sparkles className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+          {isPremium ? <Sparkles className="w-3.5 h-3.5 text-slate-900" /> : <Lock className="w-3.5 h-3.5 text-slate-700" />}
           <span>+ Registrar Alimento</span>
         </button>
       </div>
 
-      {/* Side-by-side Metric Cards */}
-      <div className="grid grid-cols-2 gap-3">
-        {/* Card Proteína */}
-        <div className="bg-slate-950/50 backdrop-blur-md p-4 rounded-3xl border border-white/5 space-y-3 relative overflow-hidden">
-          <div className="flex items-center justify-between">
-            <div className="p-2 rounded-2xl bg-emerald-500/20 text-emerald-400">
+      {/* Metrics List with discrete dividers */}
+      <div className="divide-y divide-slate-100/80 rounded-2xl bg-white/90 backdrop-blur-sm overflow-hidden shadow-sm">
+        {/* Metric 1: Proteína */}
+        <div className="p-3.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="p-2.5 rounded-full bg-[#E2F1D8] text-slate-900 flex-shrink-0">
               <Dumbbell className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Proteína</span>
+              <p className="text-sm font-extrabold text-slate-900">
+                {proteinConsumed}g <span className="text-xs font-semibold text-slate-400">/ {proteinTarget}g</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="w-20 bg-[#F4F5F0] rounded-full h-2.5 overflow-hidden">
+              <div
+                className="bg-[#2D5B1E] h-full rounded-full transition-all duration-500"
+                style={{ width: `${proteinPercent}%` }}
+              />
             </div>
             <button
               onClick={() => {
                 if (!isPremium) onOpenPaywall();
                 else onAddNutrition(25, 0);
               }}
-              className="p-1.5 rounded-full bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 active:scale-95 transition-all text-xs font-bold"
+              className="px-3 py-1 rounded-full bg-[#FDF0A6] text-slate-900 hover:brightness-95 active:scale-95 transition-all text-xs font-extrabold shadow-sm"
             >
-              {isPremium ? '+25g' : '🔒 PRO'}
+              {isPremium ? '+25g' : 'PRO'}
             </button>
-          </div>
-
-          <div>
-            <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Proteína</span>
-            <p className="text-xl font-extrabold text-white">
-              {proteinConsumed} <span className="text-xs font-normal text-slate-400">/ {proteinTarget}g</span>
-            </p>
-          </div>
-
-          {/* Progress Bar */}
-          <div className="w-full bg-slate-800/80 rounded-full h-2 overflow-hidden">
-            <div
-              className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-500 shadow-md shadow-emerald-500/50"
-              style={{ width: `${proteinPercent}%` }}
-            />
           </div>
         </div>
 
-        {/* Card Água */}
-        <div className="bg-slate-950/50 backdrop-blur-md p-4 rounded-3xl border border-white/5 space-y-3 relative overflow-hidden">
-          <div className="flex items-center justify-between">
-            <div className="p-2 rounded-2xl bg-cyan-500/20 text-cyan-400">
+        {/* Metric 2: Hidratação */}
+        <div className="p-3.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="p-2.5 rounded-full bg-[#D2F1F4] text-slate-900 flex-shrink-0">
               <Droplets className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Hidratação</span>
+              <p className="text-sm font-extrabold text-slate-900">
+                {waterConsumed}ml <span className="text-xs font-semibold text-slate-400">/ {waterTarget}ml</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="w-20 bg-[#F4F5F0] rounded-full h-2.5 overflow-hidden">
+              <div
+                className="bg-[#0D9488] h-full rounded-full transition-all duration-500"
+                style={{ width: `${waterPercent}%` }}
+              />
             </div>
             <button
               onClick={() => onAddNutrition(0, 500)}
-              className="p-1.5 rounded-full bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20 active:scale-95 transition-all text-xs font-bold"
+              className="px-3 py-1 rounded-full bg-[#D2F1F4] text-slate-900 hover:brightness-95 active:scale-95 transition-all text-xs font-extrabold shadow-sm"
             >
               +500ml
             </button>
           </div>
-
-          <div>
-            <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">Hidratação</span>
-            <p className="text-xl font-extrabold text-white">
-              {waterConsumed} <span className="text-xs font-normal text-slate-400">/ {waterTarget}ml</span>
-            </p>
-          </div>
-
-          {/* Progress Bar */}
-          <div className="w-full bg-slate-800/80 rounded-full h-2 overflow-hidden">
-            <div
-              className="bg-gradient-to-r from-cyan-500 to-blue-500 h-full rounded-full transition-all duration-500 shadow-md shadow-cyan-500/50"
-              style={{ width: `${waterPercent}%` }}
-            />
-          </div>
         </div>
       </div>
 
-      {/* Glassmorphic Tip Card (Gated for Free users) */}
+      {/* Meal Tip Card */}
       {isPremium ? (
-        <div className="bg-gradient-to-r from-amber-500/10 to-slate-950/60 backdrop-blur-md p-3.5 rounded-2xl border border-amber-500/20 flex items-start gap-3">
-          <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 flex-shrink-0 mt-0.5">
-            <Lightbulb className="w-4 h-4" />
+        <div className="bg-white/90 backdrop-blur-sm p-3.5 rounded-2xl flex items-start gap-2.5 shadow-sm">
+          <div className="p-2 rounded-full bg-[#FDF0A6] text-slate-900 flex-shrink-0 mt-0.5">
+            <Lightbulb className="w-3.5 h-3.5" />
           </div>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block mb-0.5">
-              Dica de Refeição Rápida
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-900 block mb-0.5">
+              Recomendação Nutricional
             </span>
-            <p className="text-xs text-slate-300 leading-snug">{foodTip}</p>
+            <p className="text-xs text-slate-700 font-semibold leading-snug">{foodTip}</p>
           </div>
         </div>
       ) : (
         <div
           onClick={onOpenPaywall}
-          className="bg-amber-500/10 border border-amber-500/30 p-3 rounded-2xl flex items-center justify-between gap-3 cursor-pointer hover:bg-amber-500/20 transition-all"
+          className="bg-white/90 backdrop-blur-sm p-3.5 rounded-2xl flex items-center justify-between gap-3 cursor-pointer hover:bg-white transition-all shadow-sm"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 flex-shrink-0">
-              <Lock className="w-4 h-4" />
+            <div className="p-2 rounded-full bg-[#F4F5F0] text-slate-600 flex-shrink-0">
+              <Lock className="w-3.5 h-3.5" />
             </div>
-            <p className="text-xs text-amber-200 font-semibold leading-snug">
-              🥗 Dicas de Refeição para Cobrir o Déficit são exclusivas do Plano Premium.
+            <p className="text-xs text-slate-700 font-semibold leading-snug">
+              Dicas de refeição inteligente para cobrir o déficit são exclusivas do Plano PRO.
             </p>
           </div>
         </div>
       )}
+
+      {/* Floating Action + Button */}
+      <button
+        type="button"
+        onClick={handleOpenLog}
+        title="Adicionar Registro Rápido"
+        className="absolute -top-3 -right-3 w-10 h-10 bg-[#FDF0A6] hover:bg-[#f6e790] text-slate-900 rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-all"
+      >
+        <Plus className="w-5 h-5 stroke-[3]" />
+      </button>
 
       {/* Modal Somador Inteligente de Proteína */}
       <SmartProteinModal
@@ -164,6 +184,7 @@ export function AntiSarcopeniaTracker({ profile, todayLog, onAddNutrition, onOpe
         onAddProtein={(g) => onAddNutrition(g, 0)}
         onOpenPaywall={onOpenPaywall}
       />
-    </Card>
+    </div>
   );
 }
+

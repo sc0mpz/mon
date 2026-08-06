@@ -41,23 +41,19 @@ export function OnboardingFlow() {
   };
 
   return (
-    <div className="max-w-md mx-auto min-h-screen bg-[#090D16] text-slate-100 flex flex-col justify-between p-4 sm:p-6 relative overflow-hidden">
-      {/* Ambient Glow */}
-      <div className="absolute -top-32 -left-32 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 -right-32 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-
+    <div className="max-w-md mx-auto min-h-screen bg-[#F6F7F2] text-slate-900 flex flex-col justify-between p-4 sm:p-6 relative overflow-hidden shadow-2xl border-x border-slate-200/50">
       {/* Header & Progress Bar */}
-      <div className="pt-2 pb-3 z-10">
+      <div className="pt-2 pb-3 z-10 border-b border-slate-200/60 mb-2">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-slate-950 font-black text-sm shadow-md">
+            <div className="w-8 h-8 rounded-full bg-[#E2F1D8] text-slate-900 flex items-center justify-center font-black text-sm shadow-sm">
               G
             </div>
-            <span className="font-extrabold text-white text-base tracking-tight">GLP-1 Companion</span>
+            <span className="font-extrabold text-slate-900 text-base tracking-tight">GLP-1 Companion</span>
           </div>
 
           {step <= 5 && (
-            <span className="text-xs font-bold text-slate-400">Passo {step} de 5</span>
+            <span className="text-xs font-extrabold text-slate-900">Passo {step} de 5</span>
           )}
         </div>
 
@@ -68,7 +64,7 @@ export function OnboardingFlow() {
               <div
                 key={i}
                 className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
-                  i <= step ? 'bg-gradient-to-r from-emerald-500 to-teal-400' : 'bg-slate-800'
+                  i <= step ? 'bg-slate-900' : 'bg-[#F4F5F0]'
                 }`}
               />
             ))}
@@ -76,7 +72,7 @@ export function OnboardingFlow() {
         )}
       </div>
 
-      {/* Main Step Body */}
+      {/* Main Step Body in rounded-[32px] White Card */}
       <div className="flex-1 flex flex-col justify-center py-2 z-10">
         <AnimatePresence mode="wait">
           <motion.div
@@ -85,6 +81,7 @@ export function OnboardingFlow() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.2 }}
+            className="bg-white rounded-[32px] p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-none"
           >
             {step === 1 && (
               <StepMedication
@@ -130,11 +127,11 @@ export function OnboardingFlow() {
       {step <= 5 && (
         <div className="pt-4 pb-2 flex items-center gap-3 z-10">
           {step > 1 && (
-            <Button variant="secondary" onClick={prevStep} className="px-3">
+            <Button variant="secondary" onClick={prevStep} className="px-3 text-slate-800">
               <ChevronLeft className="w-5 h-5" />
             </Button>
           )}
-          <Button variant="primary" fullWidth size="lg" onClick={nextStep}>
+          <Button variant="primary" fullWidth size="lg" onClick={nextStep} className="bg-[#FDF0A6] hover:bg-[#f6e790] text-slate-900 font-extrabold py-4 rounded-full">
             <span>Continuar</span>
             <ChevronRight className="w-5 h-5 ml-1" />
           </Button>
@@ -143,3 +140,4 @@ export function OnboardingFlow() {
     </div>
   );
 }
+

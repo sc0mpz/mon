@@ -68,22 +68,22 @@ export function PaywallModal({ isOpen, onClose }) {
       <Modal isOpen={isOpen} onClose={onClose} title="" maxWidth="max-w-md">
         <div className="space-y-4 -mt-2">
           {/* 1. TOP BANNER */}
-          <div className="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs py-2 px-3 rounded-2xl flex items-center justify-between font-semibold shadow-sm">
+          <div className="bg-[#FDF0A6]/80 text-slate-800 border border-amber-200/60 text-xs py-2 px-3.5 rounded-full flex items-center justify-between font-extrabold shadow-sm">
             <div className="flex items-center gap-1.5">
-              <Flame className="w-4 h-4 text-amber-400 animate-pulse flex-shrink-0" />
+              <Flame className="w-4 h-4 text-amber-700 animate-pulse flex-shrink-0" />
               <span>Oferta de Boas-Vindas: 50% OFF expira em</span>
             </div>
-            <span className="font-mono font-bold bg-amber-500/20 px-2 py-0.5 rounded-lg border border-amber-500/30">
+            <span className="font-mono font-bold bg-white/80 px-2 py-0.5 rounded-full shadow-sm text-slate-900">
               {formatTimer(secondsLeft)}
             </span>
           </div>
 
           {/* HEADLINE & SUB-HEADLINE */}
           <div className="text-center space-y-1">
-            <h2 className="text-xl font-extrabold text-white tracking-tight">
+            <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
               Desbloqueie Seu Acompanhamento GLP-1 Completo
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs font-medium text-slate-500">
               Acelere resultados e evite a perda de massa magra
             </p>
           </div>
@@ -91,23 +91,23 @@ export function PaywallModal({ isOpen, onClose }) {
           {/* 2. PLAN SELECTION CONTROL */}
           <div className="space-y-3">
             {/* Segment Control */}
-            <div className="bg-slate-950 p-1 rounded-2xl border border-white/10 flex">
+            <div className="bg-[#F6F7F2] p-1 rounded-full flex">
               <button
                 onClick={() => setSelectedPlan('annual')}
-                className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all ${
+                className={`flex-1 py-2 text-xs font-bold rounded-full transition-all ${
                   selectedPlan === 'annual'
-                    ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-md'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#FDF0A6] text-slate-900 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
                 Anual (Recomendado)
               </button>
               <button
                 onClick={() => setSelectedPlan('monthly')}
-                className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all ${
+                className={`flex-1 py-2 text-xs font-bold rounded-full transition-all ${
                   selectedPlan === 'monthly'
-                    ? 'bg-slate-800 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-white text-slate-900 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
                 Mensal
@@ -118,25 +118,25 @@ export function PaywallModal({ isOpen, onClose }) {
             {selectedPlan === 'annual' && (
               <div
                 onClick={() => setSelectedPlan('annual')}
-                className="bg-slate-900/80 border-2 border-emerald-400 rounded-3xl p-4 space-y-2 relative overflow-hidden shadow-xl ring-2 ring-emerald-500/20 cursor-pointer"
+                className="bg-[#E2F1D8] border-2 border-[#2D5B1E] rounded-[28px] p-4 space-y-2 relative overflow-hidden shadow-sm cursor-pointer text-[#0F172A]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                  <span className="bg-white/80 text-[#2D5B1E] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm">
                     {paymentMethod === 'pix' ? '⚡ DESCONTO EXTRA PIX (+5% OFF)' : '⭐ MAIS POPULAR • 50% OFF'}
                   </span>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase">
+                  <span className="text-[10px] font-bold text-slate-600 uppercase">
                     {paymentMethod === 'pix' ? 'À vista no Pix' : '12x sem juros'}
                   </span>
                 </div>
 
                 <div>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-3xl font-extrabold text-white">
+                    <span className="text-3xl font-extrabold text-slate-900">
                       {paymentMethod === 'pix' ? 'R$ 18,90' : 'R$ 19,90'}
                     </span>
-                    <span className="text-xs text-slate-400">/ mês</span>
+                    <span className="text-xs text-slate-600 font-semibold">/ mês</span>
                   </div>
-                  <p className="text-xs text-slate-300 font-medium mt-0.5">
+                  <p className="text-xs text-slate-700 font-medium mt-0.5">
                     {paymentMethod === 'pix'
                       ? 'R$ 226,86 à vista no Pix (Desconto extra de +5% aplicado)'
                       : 'Cobrado anualmente (12x de R$ 19,90 ou R$ 238,80 à vista)'}
@@ -149,15 +149,15 @@ export function PaywallModal({ isOpen, onClose }) {
             {selectedPlan === 'monthly' && (
               <div
                 onClick={() => setSelectedPlan('monthly')}
-                className="bg-slate-900/80 border border-white/10 rounded-3xl p-4 space-y-1 cursor-pointer"
+                className="bg-[#F6F7F2] border border-slate-200/80 rounded-[28px] p-4 space-y-1 cursor-pointer"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-400 uppercase">Plano Mensal</span>
-                  <span className="text-[10px] font-bold text-slate-500">Sem fidelidade</span>
+                  <span className="text-xs font-bold text-slate-600 uppercase">Plano Mensal</span>
+                  <span className="text-[10px] font-bold text-slate-400">Sem fidelidade</span>
                 </div>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-2xl font-bold text-white">R$ 39,90</span>
-                  <span className="text-xs text-slate-400">/ mês</span>
+                  <span className="text-2xl font-extrabold text-slate-900">R$ 39,90</span>
+                  <span className="text-xs text-slate-500 font-semibold">/ mês</span>
                 </div>
               </div>
             )}
@@ -168,36 +168,36 @@ export function PaywallModal({ isOpen, onClose }) {
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => setPaymentMethod('credit')}
-                className={`p-2.5 rounded-2xl border text-xs flex items-center justify-center gap-2 transition-all ${
+                className={`p-2.5 rounded-full border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                   paymentMethod === 'credit'
-                    ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold shadow-lg shadow-emerald-900/30 ring-1 ring-emerald-400/60'
-                    : 'bg-slate-800/60 border-slate-700/50 text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#E2F1D8] border-[#2D5B1E] text-[#2D5B1E] shadow-sm'
+                    : 'bg-[#F6F7F2] border-slate-200 text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <CreditCard className="w-4 h-4 text-emerald-400" />
+                <CreditCard className="w-4 h-4 text-[#2D5B1E]" />
                 <span>Cartão de Crédito</span>
               </button>
 
               <button
                 onClick={() => setPaymentMethod('pix')}
-                className={`p-2.5 rounded-2xl border text-xs flex items-center justify-center gap-2 transition-all ${
+                className={`p-2.5 rounded-full border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                   paymentMethod === 'pix'
-                    ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold shadow-lg shadow-emerald-900/30 ring-1 ring-emerald-400/60'
-                    : 'bg-slate-800/60 border-slate-700/50 text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#D2F1F4] border-[#0D9488] text-[#134E4A] shadow-sm'
+                    : 'bg-[#F6F7F2] border-slate-200 text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <QrCode className="w-4 h-4 text-teal-400" />
+                <QrCode className="w-4 h-4 text-[#0D9488]" />
                 <span>Pix (+5% OFF)</span>
               </button>
             </div>
 
             {/* Dynamic Payment Subtitle Badge */}
             {paymentMethod === 'credit' ? (
-              <div className="bg-emerald-500/10 border border-emerald-500/20 p-2 rounded-xl text-[11px] text-emerald-300 text-center font-medium">
+              <div className="bg-[#E2F1D8]/60 p-2 rounded-full text-[11px] text-[#2D5B1E] text-center font-bold">
                 ✨ 7 dias grátis. Cancele quando quiser no app.
               </div>
             ) : (
-              <div className="bg-teal-500/10 border border-teal-500/20 p-2 rounded-xl text-[11px] text-teal-300 text-center font-medium">
+              <div className="bg-[#D2F1F4]/60 p-2 rounded-full text-[11px] text-[#134E4A] text-center font-bold">
                 ⚡ +5% de Desconto Extra no Pix (Sem Teste Grátis)
               </div>
             )}
@@ -211,7 +211,7 @@ export function PaywallModal({ isOpen, onClose }) {
               size="lg"
               disabled={isProcessing}
               onClick={handleCheckout}
-              className="text-slate-950 font-extrabold text-base py-3.5 shadow-lg shadow-emerald-500/20"
+              className="bg-[#FDF0A6] hover:bg-[#FEE996] text-slate-900 font-extrabold text-base py-3.5 rounded-full shadow-md"
             >
               {isProcessing ? (
                 <span>Processando...</span>
@@ -229,7 +229,7 @@ export function PaywallModal({ isOpen, onClose }) {
             </Button>
 
             {/* Dynamic Subtext Binding */}
-            <p className="text-[10px] text-center text-slate-400 font-medium">
+            <p className="text-[10px] text-center text-slate-500 font-medium">
               {paymentMethod === 'credit'
                 ? selectedPlan === 'annual'
                   ? 'Você não será cobrado hoje. A cobrança de R$ 238,80/ano inicia em 7 dias.'
@@ -239,10 +239,10 @@ export function PaywallModal({ isOpen, onClose }) {
           </div>
 
           {/* 4. FEATURES ACCORDION */}
-          <div className="bg-slate-950/40 border border-white/10 rounded-2xl overflow-hidden">
+          <div className="bg-[#F6F7F2] rounded-2xl overflow-hidden">
             <button
               onClick={() => setShowFeatures(!showFeatures)}
-              className="w-full p-2.5 flex items-center justify-between text-xs font-bold text-slate-300 hover:text-white transition-colors"
+              className="w-full p-3 flex items-center justify-between text-xs font-bold text-slate-700 hover:text-slate-900 transition-colors"
             >
               <span>Ver o que está incluso no Premium</span>
               {showFeatures ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -254,7 +254,7 @@ export function PaywallModal({ isOpen, onClose }) {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  className="px-3 pb-3 space-y-1.5 border-t border-white/5 pt-2 text-xs text-slate-300"
+                  className="px-3.5 pb-3 space-y-1.5 border-t border-slate-200/60 pt-2 text-xs text-slate-700 font-medium"
                 >
                   {[
                     'Relatório Médico Ilimitado em PDF para seu Doutor',
@@ -264,7 +264,7 @@ export function PaywallModal({ isOpen, onClose }) {
                     'Alertas Automáticos para Colaterais (Náusea/Constipação)',
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-2 text-xs">
-                      <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-[#2D5B1E] flex-shrink-0" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -274,13 +274,13 @@ export function PaywallModal({ isOpen, onClose }) {
           </div>
 
           {/* GUARANTEE BADGE & LEGAL FOOTER */}
-          <div className="bg-slate-950/60 border border-white/5 p-2.5 rounded-2xl flex items-center justify-center gap-2 text-xs text-slate-300 font-medium">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+          <div className="bg-[#E2F1D8] p-3 rounded-2xl flex items-center justify-center gap-2 text-xs text-[#2D5B1E] font-bold shadow-sm">
+            <ShieldCheck className="w-4 h-4 text-[#2D5B1E] flex-shrink-0" />
             <span>Garantia de 7 Dias: Devolução de 100% do valor com 1 clique.</span>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] text-slate-500 font-medium px-1">
-            <button onClick={() => { setPremiumStatus(true); onClose(); }} className="hover:text-emerald-400 flex items-center gap-1">
+          <div className="flex items-center justify-between text-[10px] text-slate-400 font-medium px-1">
+            <button onClick={() => { setPremiumStatus(true); onClose(); }} className="hover:text-slate-700 flex items-center gap-1">
               <RotateCcw className="w-3 h-3" />
               <span>Restaurar Assinatura</span>
             </button>

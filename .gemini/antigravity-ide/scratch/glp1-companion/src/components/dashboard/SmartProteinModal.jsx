@@ -5,12 +5,12 @@ import { Button } from '../ui/Button';
 import { parseProteinFromText } from '../../utils/glp1Calculators';
 
 const PRESET_PROTEINS = [
-  { id: 'frango', label: '100g Frango', emoji: '🍗', grams: 31 },
-  { id: 'ovos', label: '2 Ovos Cozidos', emoji: '🥚', grams: 12 },
-  { id: 'whey', label: '1 Dose Whey', emoji: '🥛', grams: 24 },
-  { id: 'carne', label: '100g Carne', emoji: '🥩', grams: 26 },
-  { id: 'peixe', label: '1 Filé Peixe', emoji: '🐟', grams: 22 },
-  { id: 'cottage', label: '100g Cottage', emoji: '🧀', grams: 12 },
+  { id: 'frango', label: '100g Peito de Frango', grams: 31 },
+  { id: 'ovos', label: '2 Ovos Cozidos', grams: 12 },
+  { id: 'whey', label: '1 Dose Whey Protein', grams: 24 },
+  { id: 'carne', label: '100g Carne Magra', grams: 26 },
+  { id: 'peixe', label: '1 Filé de Peixe', grams: 22 },
+  { id: 'cottage', label: '100g Queijo Cottage', grams: 12 },
 ];
 
 export function SmartProteinModal({ isOpen, onClose, currentProtein, proteinTarget, isPremium, onAddProtein, onOpenPaywall }) {
@@ -61,36 +61,33 @@ export function SmartProteinModal({ isOpen, onClose, currentProtein, proteinTarg
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-end justify-center">
-        {/* Backdrop Backdrop Blur */}
+      <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm"
+          className="fixed inset-0 bg-slate-900/20 backdrop-blur-sm"
         />
 
-        {/* iOS Bottom Sheet Drawer */}
         <motion.div
-          initial={{ y: '100%' }}
-          animate={{ y: 0 }}
-          exit={{ y: '100%' }}
-          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="fixed inset-x-0 bottom-0 z-50 max-w-md mx-auto bg-slate-900 border-t border-white/10 rounded-t-3xl p-5 sm:p-6 shadow-2xl max-h-[85vh] overflow-y-auto custom-scrollbar"
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 50 }}
+          className="fixed inset-x-0 bottom-0 z-50 max-w-md mx-auto bg-white rounded-t-[32px] p-6 shadow-2xl border-none max-h-[85vh] overflow-y-auto custom-scrollbar"
         >
           {/* Top Center Drag Handle Bar */}
-          <div className="w-12 h-1.5 bg-slate-700 rounded-full mx-auto mb-4 flex-shrink-0" />
+          <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-4 flex-shrink-0" />
 
           {/* Header */}
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-lg font-bold text-white tracking-tight">Somador Inteligente de Proteína</h3>
-              <p className="text-xs text-slate-400">Registre alimentos em 1-toque ou digite em texto livre</p>
+              <h3 className="text-base font-extrabold text-slate-900 tracking-tight">Somador Inteligente de Proteína</h3>
+              <p className="text-xs font-semibold text-slate-400">Registre refeições em 1-toque ou em texto livre</p>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-full text-slate-400 hover:text-white bg-slate-800 transition-colors"
+              className="p-2 rounded-full text-slate-400 hover:text-slate-700 bg-slate-100 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -99,18 +96,18 @@ export function SmartProteinModal({ isOpen, onClose, currentProtein, proteinTarg
           <div className="space-y-4">
             {/* Banner de Recurso Premium */}
             {!isPremium && (
-              <div className="bg-amber-500/10 border border-amber-500/30 p-3 rounded-2xl flex items-center gap-2.5 text-amber-300 text-xs font-medium">
-                <Lock className="w-4 h-4 text-amber-400 flex-shrink-0" />
+              <div className="bg-[#E2F1D8] p-3.5 rounded-2xl flex items-center gap-2.5 text-[#2D5B1E] text-xs font-bold shadow-sm">
+                <Lock className="w-4 h-4 text-[#2D5B1E] flex-shrink-0" />
                 <span>
-                  O Somador Inteligente e Dicas Anti-Sarcopenia são exclusivos do Plano Premium.
+                  O Somador Inteligente e Dicas Nutricionais são exclusivos do Plano PRO.
                 </span>
               </div>
             )}
 
             {/* 1. Quick-Add Presets (2 Columns Grid) */}
             <div className="space-y-2">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
-                Alimentos Prontos (1-Toque)
+              <span className="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider block">
+                Alimentos Frequentes
               </span>
               <div className="grid grid-cols-2 gap-2">
                 {PRESET_PROTEINS.map((item) => {
@@ -120,17 +117,14 @@ export function SmartProteinModal({ isOpen, onClose, currentProtein, proteinTarg
                       key={item.id}
                       type="button"
                       onClick={() => togglePreset(item)}
-                      className={`p-2.5 rounded-2xl border text-xs font-semibold flex items-center justify-between transition-all ${
+                      className={`p-3 rounded-full text-xs font-bold flex items-center justify-between transition-all ${
                         isSelected
-                          ? 'bg-emerald-500/20 border-emerald-400 text-white ring-1 ring-emerald-400/80 shadow-md'
-                          : 'bg-slate-950/60 border-white/10 text-slate-300 hover:border-slate-700'
+                          ? 'bg-[#E2F1D8] text-[#2D5B1E] font-extrabold shadow-sm'
+                          : 'bg-[#F6F7F2] text-slate-700 hover:bg-slate-100 font-semibold'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 min-w-0 pr-1">
-                        <span className="text-sm flex-shrink-0">{item.emoji}</span>
-                        <span className="truncate text-xs">{item.label}</span>
-                      </div>
-                      <span className="text-emerald-400 font-bold text-[11px] flex-shrink-0">+{item.grams}g</span>
+                      <span className="truncate text-xs px-1">{item.label}</span>
+                      <span className="text-[#2D5B1E] font-extrabold text-[11px] flex-shrink-0">+{item.grams}g</span>
                     </button>
                   );
                 })}
@@ -139,8 +133,8 @@ export function SmartProteinModal({ isOpen, onClose, currentProtein, proteinTarg
 
             {/* 2. Custom Text Input */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
-                Digite sua Refeição em Texto Livre
+              <label className="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider block">
+                Texto Livre
               </label>
               <div className="relative">
                 <input
@@ -148,26 +142,26 @@ export function SmartProteinModal({ isOpen, onClose, currentProtein, proteinTarg
                   placeholder="Ex: 100g de frango e 2 ovos mexidos..."
                   value={customText}
                   onChange={(e) => setCustomText(e.target.value)}
-                  className="w-full bg-slate-950/60 border border-white/10 rounded-2xl py-3 pl-10 pr-4 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full bg-[#F6F7F2] border-none rounded-full py-3 pl-10 pr-4 text-xs font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FDF0A6]"
                 />
                 <Utensils className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
               </div>
             </div>
 
             {/* 3. Live Progress Preview */}
-            <div className="bg-slate-950/60 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 space-y-2">
+            <div className="bg-[#F6F7F2] p-4 rounded-2xl space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-300 flex items-center gap-1.5">
-                  <Dumbbell className="w-4 h-4 text-emerald-400" /> Prévia do Progresso
+                <span className="font-semibold text-slate-700 flex items-center gap-1.5">
+                  <Dumbbell className="w-4 h-4 text-[#2D5B1E]" /> Prévia do Progresso
                 </span>
-                <span className="font-bold text-white">
-                  {currentProtein}g <span className="text-emerald-400">➔ +{newGramsToAdd}g</span> ({newTotalGrams}g / {proteinTarget}g)
+                <span className="font-extrabold text-slate-900">
+                  {currentProtein}g <span className="text-[#2D5B1E]">➔ +{newGramsToAdd}g</span> ({newTotalGrams}g / {proteinTarget}g)
                 </span>
               </div>
 
-              <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-700">
+              <div className="w-full bg-slate-200/80 rounded-full h-2 overflow-hidden">
                 <div
-                  className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-300 shadow-md shadow-emerald-500/50"
+                  className="bg-[#2D5B1E] h-full rounded-full transition-all duration-300"
                   style={{ width: `${newPercentage}%` }}
                 />
               </div>
@@ -183,7 +177,7 @@ export function SmartProteinModal({ isOpen, onClose, currentProtein, proteinTarg
               disabled={newGramsToAdd === 0 && isPremium}
             >
               {isPremium
-                ? `Salvar +${newGramsToAdd}g no Progresso Diário`
+                ? `Salvar +${newGramsToAdd}g no Registro`
                 : 'Desbloquear Somador de Proteína (PRO)'}
             </Button>
           </div>

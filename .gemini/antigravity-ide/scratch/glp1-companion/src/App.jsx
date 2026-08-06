@@ -14,12 +14,12 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#090D16] flex items-center justify-center text-emerald-400 font-bold text-sm">
+      <div className="min-h-screen bg-[#F6F7F2] flex items-center justify-center text-[#2D5B1E] font-bold text-sm">
         <div className="animate-pulse flex flex-col items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-slate-950 font-black">
+          <div className="w-12 h-12 rounded-full bg-[#E2F1D8] text-[#2D5B1E] flex items-center justify-center font-black shadow-sm text-lg">
             G
           </div>
-          <span>Carregando GLP-1 Companion PWA...</span>
+          <span className="font-extrabold text-slate-900">Carregando GLP-1 Companion PWA...</span>
         </div>
       </div>
     );
@@ -55,8 +55,10 @@ function AppContent() {
 export default function App() {
   return (
     <AuthProvider>
-      <div className="min-h-screen bg-[#090D16] text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-950">
-        <AppContent />
+      <div className="min-h-screen bg-[#EEF0E5] text-slate-900 font-sans selection:bg-[#FDF0A6] selection:text-slate-900">
+        <div className="max-w-md mx-auto min-h-screen shadow-2xl border-x border-slate-200/50 bg-[#F6F7F2] relative">
+          <AppContent />
+        </div>
       </div>
     </AuthProvider>
   );

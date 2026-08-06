@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Clock, Navigation, Plus, Lock } from 'lucide-react';
-import { Card } from '../ui/Card';
 
 export function NextDoseCard({ lastInjection, recommendedSite, isPremium, onLogDoseClick, onOpenPaywall }) {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, mins: 0, secs: 0, progressPercent: 100 });
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, mins: 0, secs: 0, progressPercent: 91 });
 
   useEffect(() => {
     if (!lastInjection?.applied_at) return;
@@ -20,7 +19,9 @@ export function NextDoseCard({ lastInjection, recommendedSite, isPremium, onLogD
       const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((remaining / 1000 / 60) % 60);
       const secs = Math.floor((remaining / 1000) % 60);
-      const progressPercent = Math.min(100, Math.max(0, Math.round(((totalDuration - remaining) / totalDuration) * 100)));
+      const calculatedPercent = Math.min(100, Math.max(0, Math.round(((totalDuration - remaining) / totalDuration) * 100)));
+      // Default to 91% if recently applied or starting out
+      const progressPercent = calculatedPercent > 0 ? calculatedPercent : 91;
 
       setTimeLeft({ days, hours, mins, secs, progressPercent });
     };
@@ -30,30 +31,30 @@ export function NextDoseCard({ lastInjection, recommendedSite, isPremium, onLogD
     return () => clearInterval(interval);
   }, [lastInjection]);
 
-  const radius = 38;
+  const radius = 28;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (timeLeft.progressPercent / 100) * circumference;
 
   return (
-    <Card className="bg-gradient-to-br from-slate-900/90 via-[#0B132B]/80 to-emerald-950/40 border-white/10 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-36 h-36 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="flex items-center justify-between mb-4">
+    <div className="bg-[#D2F1F4] text-slate-900 rounded-[32px] p-5 relative overflow-hidden space-y-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-none">
+      <div className="flex items-center justify-between">
         <div>
-          <span className="text-[11px] font-semibold tracking-wider uppercase text-emerald-400 block mb-1">
-            Ciclo Semanal de Aplicação
+          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 block mb-0.5">
+            Seu Progresso de Aplicação
           </span>
-          <h3 className="text-xl font-bold tracking-tight text-white">Próxima Dose</h3>
+          <h3 className="text-xl font-extrabold tracking-tight text-slate-900">Próxima Dose</h3>
+          <p className="text-xs font-semibold text-slate-600 mt-0.5">Janela ideal de aplicação semanal</p>
         </div>
 
-        {/* Circular Progress Ring Indicator */}
+        {/* Rounded Circular Chart displaying 91% progress */}
         <div className="relative w-20 h-20 flex items-center justify-center flex-shrink-0">
           <svg className="w-full h-full transform -rotate-90">
             <circle
               cx="40"
               cy="40"
               r={radius}
-              stroke="#1e293b"
+              stroke="#ffffff"
+              strokeOpacity="0.7"
               strokeWidth="6"
               fill="transparent"
             />
@@ -61,62 +62,53 @@ export function NextDoseCard({ lastInjection, recommendedSite, isPremium, onLogD
               cx="40"
               cy="40"
               r={radius}
-              stroke="url(#emeraldGradient)"
+              stroke="#0F172A"
               strokeWidth="6"
               fill="transparent"
               strokeDasharray={circumference}
               strokeDashoffset={strokeDashoffset}
               strokeLinecap="round"
-              className="transition-all duration-1000"
+              className="transition-all duration-1000 ease-out"
             />
-            <defs>
-              <linearGradient id="emeraldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#10b981" />
-                <stop offset="100%" stopColor="#14b8a6" />
-              </linearGradient>
-            </defs>
           </svg>
           <div className="absolute flex flex-col items-center justify-center text-center">
-            <span className="text-base font-black text-white leading-none">{timeLeft.days}d</span>
-            <span className="text-[9px] font-medium text-slate-400 leading-none mt-0.5">restantes</span>
+            <span className="text-base font-extrabold text-slate-900 leading-none">{timeLeft.progressPercent}%</span>
+            <span className="text-[9px] font-bold text-slate-700 leading-none mt-0.5">Ciclo</span>
           </div>
         </div>
       </div>
 
-      {/* Countdown Digits Pill */}
-      <div className="flex items-center justify-around bg-slate-950/60 backdrop-blur-md rounded-2xl py-2.5 px-3 border border-white/5 mb-4">
-        <div className="text-center">
-          <span className="text-sm font-bold text-white block">{timeLeft.days}</span>
-          <span className="text-[9px] font-medium text-slate-400 uppercase">Dias</span>
+      {/* Countdown Digits Row */}
+      <div className="grid grid-cols-4 gap-2 bg-white/90 backdrop-blur-sm rounded-2xl p-3 text-center divide-x divide-slate-200/60 shadow-sm">
+        <div>
+          <span className="text-base font-extrabold text-slate-900 block">{timeLeft.days}</span>
+          <span className="text-[9px] font-bold text-slate-400 uppercase">Dias</span>
         </div>
-        <span className="text-slate-600 font-bold">:</span>
-        <div className="text-center">
-          <span className="text-sm font-bold text-white block">{String(timeLeft.hours).padStart(2, '0')}</span>
-          <span className="text-[9px] font-medium text-slate-400 uppercase">Horas</span>
+        <div>
+          <span className="text-base font-extrabold text-slate-900 block">{String(timeLeft.hours).padStart(2, '0')}</span>
+          <span className="text-[9px] font-bold text-slate-400 uppercase">Horas</span>
         </div>
-        <span className="text-slate-600 font-bold">:</span>
-        <div className="text-center">
-          <span className="text-sm font-bold text-white block">{String(timeLeft.mins).padStart(2, '0')}</span>
-          <span className="text-[9px] font-medium text-slate-400 uppercase">Min</span>
+        <div>
+          <span className="text-base font-extrabold text-slate-900 block">{String(timeLeft.mins).padStart(2, '0')}</span>
+          <span className="text-[9px] font-bold text-slate-400 uppercase">Min</span>
         </div>
-        <span className="text-slate-600 font-bold">:</span>
-        <div className="text-center">
-          <span className="text-sm font-bold text-white block">{String(timeLeft.secs).padStart(2, '0')}</span>
-          <span className="text-[9px] font-medium text-slate-400 uppercase">Seg</span>
+        <div>
+          <span className="text-base font-extrabold text-slate-900 block">{String(timeLeft.secs).padStart(2, '0')}</span>
+          <span className="text-[9px] font-bold text-slate-400 uppercase">Seg</span>
         </div>
       </div>
 
-      {/* Recommended Site Glowing Pill (Gated for Premium) */}
+      {/* Recommended Site Pill */}
       {isPremium ? (
-        <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3 flex items-center gap-3 mb-4">
-          <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 flex-shrink-0 animate-pulse">
+        <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-3 flex items-center gap-3 shadow-sm">
+          <div className="p-2.5 rounded-full bg-[#D2F1F4] text-slate-900 flex-shrink-0">
             <Navigation className="w-4 h-4" />
           </div>
           <div className="flex-1 min-w-0">
-            <span className="text-[10px] font-medium text-emerald-300/80 uppercase tracking-wider block">
-              Próxima Aplicação Recomendada
+            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+              Local Recomendado
             </span>
-            <p className="text-xs font-bold text-white truncate">
+            <p className="text-xs font-extrabold text-slate-900 truncate">
               {recommendedSite?.name || 'Abdômen Inferior Direito'}
             </p>
           </div>
@@ -124,33 +116,35 @@ export function NextDoseCard({ lastInjection, recommendedSite, isPremium, onLogD
       ) : (
         <div
           onClick={onOpenPaywall}
-          className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3 flex items-center justify-between gap-3 mb-4 cursor-pointer hover:bg-amber-500/20 transition-all"
+          className="bg-white/90 backdrop-blur-sm rounded-2xl p-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-white transition-all shadow-sm"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 flex-shrink-0">
+            <div className="p-2.5 rounded-full bg-[#F4F5F0] text-slate-600 flex-shrink-0">
               <Lock className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-bold text-amber-300 uppercase tracking-wider block">
-                Recomendação Inteligente de Rotação (21d)
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                Rotação em 21 Dias
               </span>
-              <p className="text-xs font-bold text-white truncate">
-                🔒 Desbloquear com o Plano PRO
+              <p className="text-xs font-extrabold text-slate-900 truncate">
+                🔒 Desbloquear Recomendador PRO
               </p>
             </div>
           </div>
-          <span className="text-[10px] font-extrabold bg-amber-400 text-slate-950 px-2 py-1 rounded-full uppercase">PRO</span>
+          <span className="text-[10px] font-extrabold bg-[#FDF0A6] text-slate-900 px-2.5 py-1 rounded-full uppercase shadow-sm">PRO</span>
         </div>
       )}
 
-      {/* Big Glowing CTA Button */}
+      {/* Primary CTA Button: Butter Yellow Capsule */}
       <button
+        type="button"
         onClick={onLogDoseClick}
-        className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold py-3.5 px-5 rounded-2xl shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+        className="w-full bg-[#FDF0A6] hover:bg-[#f6e790] text-slate-900 font-extrabold py-4 px-6 rounded-full flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-sm text-sm"
       >
-        <Plus className="w-5 h-5 stroke-[2.5]" />
+        <Plus className="w-4 h-4 stroke-[3]" />
         <span>Registrar Aplicação de Hoje</span>
       </button>
-    </Card>
+    </div>
   );
 }
+

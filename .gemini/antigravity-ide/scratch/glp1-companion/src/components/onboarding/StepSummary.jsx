@@ -25,66 +25,68 @@ export function StepSummary({ data, onFinish }) {
   return (
     <div className="space-y-5">
       <div className="text-center space-y-1">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-2">
-          <Sparkles className="w-3.5 h-3.5" />
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FDF0A6]/70 border border-amber-200/50 text-slate-800 text-xs font-extrabold mb-2 shadow-sm">
+          <Sparkles className="w-3.5 h-3.5 text-amber-700" />
           <span>Protocolo Gerado com Sucesso</span>
         </div>
-        <h2 className="text-2xl font-bold text-white">Seu Protocolo Personalizado</h2>
-        <p className="text-slate-400 text-sm">Ajustado especificamente para o tratamento com {data.currentMedication || 'Mounjaro'}.</p>
+        <h2 className="text-2xl font-extrabold text-slate-900">Seu Protocolo Personalizado</h2>
+        <p className="text-slate-500 font-medium text-sm">Ajustado especificamente para o tratamento com {data.currentMedication || 'Mounjaro'}.</p>
       </div>
 
       {/* Cards de Metas */}
       <div className="grid grid-cols-2 gap-3">
-        <Card className="bg-slate-900/60 border-white/10">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
-              <Dumbbell className="w-5 h-5" />
+        <div className="bg-[#E2F1D8] text-[#2D5B1E] rounded-[28px] p-4 space-y-1.5 shadow-sm">
+          <div className="flex items-center gap-2">
+            <div className="p-2 rounded-full bg-white/80 text-[#2D5B1E] shadow-sm">
+              <Dumbbell className="w-4 h-4" />
             </div>
-            <span className="text-xs font-semibold text-slate-300">Proteína Diária</span>
+            <span className="text-xs font-extrabold text-slate-900">Proteína</span>
           </div>
-          <p className="text-2xl font-bold text-white">{proteinTarget} <span className="text-xs font-normal text-slate-400">g/dia</span></p>
-          <p className="text-[10px] text-slate-400 mt-1">1,3g por kg (Anti-sarcopenia)</p>
-        </Card>
+          <p className="text-2xl font-extrabold text-slate-900">{proteinTarget} <span className="text-xs font-bold text-[#2D5B1E]">g/dia</span></p>
+          <p className="text-[10px] font-semibold text-slate-700">1,3g por kg (Anti-sarcopenia)</p>
+        </div>
 
-        <Card className="bg-slate-900/60 border-white/10">
-          <div className="flex items-center gap-2 mb-2">
-            <div className="p-2 rounded-lg bg-cyan-500/20 text-cyan-400">
-              <Droplets className="w-5 h-5" />
+        <div className="bg-[#D2F1F4] text-[#134E4A] rounded-[28px] p-4 space-y-1.5 shadow-sm">
+          <div className="flex items-center gap-2">
+            <div className="p-2 rounded-full bg-white/80 text-[#134E4A] shadow-sm">
+              <Droplets className="w-4 h-4" />
             </div>
-            <span className="text-xs font-semibold text-slate-300">Água Diária</span>
+            <span className="text-xs font-extrabold text-slate-900">Hidratação</span>
           </div>
-          <p className="text-2xl font-bold text-white">{waterTarget} <span className="text-xs font-normal text-slate-400">ml/dia</span></p>
-          <p className="text-[10px] text-slate-400 mt-1">35ml por kg de hidratação</p>
-        </Card>
+          <p className="text-2xl font-extrabold text-slate-900">{waterTarget} <span className="text-xs font-bold text-[#134E4A]">ml/dia</span></p>
+          <p className="text-[10px] font-semibold text-slate-700">35ml por kg de água</p>
+        </div>
       </div>
 
       {/* Badge de Trial */}
-      <Card className="bg-gradient-to-r from-emerald-950/60 to-slate-900 border-emerald-500/30">
+      <div className="bg-white rounded-[28px] p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-2 border-none">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
-              <h4 className="font-semibold text-white text-sm">7 Dias Grátis Ativados</h4>
+              <div className="p-2 rounded-full bg-[#E2F1D8] text-[#2D5B1E] shadow-sm">
+                <ShieldCheck className="w-4 h-4" />
+              </div>
+              <h4 className="font-extrabold text-slate-900 text-sm">7 Dias Grátis Ativados</h4>
             </div>
-            <p className="text-xs text-slate-300">Acesso completo à Rotação de Locais, Exportação PDF e Alívio de Sintomas.</p>
+            <p className="text-xs font-medium text-slate-500">Acesso completo à Rotação de Locais, Exportação PDF e Alívio de Sintomas.</p>
           </div>
         </div>
-      </Card>
+      </div>
 
       {/* Lembretes de Notificação */}
-      <div className="bg-slate-900/60 border border-white/10 rounded-2xl p-4 flex items-center justify-between">
+      <div className="bg-[#F6F7F2] rounded-2xl p-4 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-slate-800 text-amber-400">
-            <Bell className="w-5 h-5" />
+          <div className="p-2.5 rounded-full bg-[#FDF0A6] text-slate-900 shadow-sm">
+            <Bell className="w-4 h-4" />
           </div>
           <div>
-            <h5 className="text-xs font-semibold text-white">Lembretes de Rotação</h5>
-            <p className="text-[11px] text-slate-400">Avisar quando um local estiver ideal.</p>
+            <h5 className="text-xs font-extrabold text-slate-900">Lembretes de Rotação</h5>
+            <p className="text-[11px] font-medium text-slate-500">Avisar quando um local estiver ideal.</p>
           </div>
         </div>
 
         {notificationsEnabled ? (
-          <span className="flex items-center gap-1 text-xs text-emerald-400 font-medium">
+          <span className="flex items-center gap-1 text-xs text-[#2D5B1E] font-extrabold bg-[#E2F1D8] px-3 py-1 rounded-full shadow-sm">
             <CheckCircle className="w-4 h-4" /> Ativado
           </span>
         ) : (
@@ -95,7 +97,13 @@ export function StepSummary({ data, onFinish }) {
       </div>
 
       {/* CTA Button */}
-      <Button variant="primary" size="lg" fullWidth onClick={onFinish}>
+      <Button
+        variant="primary"
+        size="lg"
+        fullWidth
+        onClick={onFinish}
+        className="bg-[#FDF0A6] hover:bg-[#FEE996] text-slate-900 font-extrabold py-4 rounded-full shadow-md"
+      >
         Ativar Protocolo e Iniciar Teste Grátis de 7 Dias
       </Button>
     </div>

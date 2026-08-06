@@ -33,37 +33,37 @@ export function StepProcessing({ onComplete }) {
   return (
     <div className="py-12 flex flex-col items-center justify-center text-center space-y-6">
       <div className="relative">
-        <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-500/20 to-teal-500/20 flex items-center justify-center border border-emerald-500/30 shadow-xl shadow-emerald-500/10">
-          <HeartPulse className="w-12 h-12 text-emerald-400 animate-pulse" />
+        <div className="w-24 h-24 rounded-full bg-[#E2F1D8] flex items-center justify-center shadow-sm">
+          <HeartPulse className="w-12 h-12 text-[#2D5B1E] animate-pulse" />
         </div>
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 3, ease: 'linear' }}
-          className="absolute inset-0 rounded-full border-2 border-transparent border-t-emerald-500 border-r-teal-500"
+          className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#2D5B1E] border-r-[#0D9488]"
         />
       </div>
 
       <div className="space-y-2 max-w-sm px-2">
-        <h3 className="text-xl font-extrabold text-white leading-snug tracking-tight">
+        <h3 className="text-xl font-extrabold text-slate-900 leading-snug tracking-tight">
           Gerando seu Protocolo Personalizado...
         </h3>
-        <p className="text-xs text-emerald-400 font-semibold min-h-[36px] flex items-center justify-center">
+        <p className="text-xs text-[#0D9488] font-bold min-h-[36px] flex items-center justify-center">
           {loadingTexts[currentTextIndex]}
         </p>
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full max-w-xs bg-slate-800/80 rounded-full h-2.5 overflow-hidden border border-slate-700">
+      <div className="w-full max-w-xs bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
         <motion.div
-          className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full"
+          className="bg-[#2D5B1E] h-full rounded-full"
           initial={{ width: '0%' }}
           animate={{ width: `${progress}%` }}
           transition={{ ease: 'easeOut' }}
         />
       </div>
 
-      <div className="flex items-center gap-2 text-slate-400 text-xs pt-2">
-        <ShieldCheck className="w-4 h-4 text-emerald-400" />
+      <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold pt-2">
+        <ShieldCheck className="w-4 h-4 text-[#2D5B1E]" />
         <span>Conformidade com fórmulas clínicas médicas</span>
       </div>
     </div>

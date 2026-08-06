@@ -1,32 +1,30 @@
 import React, { useState } from 'react';
-import { Activity, Check, Lock, Calendar } from 'lucide-react';
+import { Check, Lock } from 'lucide-react';
 import { Card } from '../ui/Card';
 
-const NAUSEA_EMOJIS = [
-  { level: 1, emoji: '😊', label: 'Nenhum' },
-  { level: 2, emoji: '😐', label: 'Leve' },
-  { level: 3, emoji: '🤢', label: 'Moderado' },
-  { level: 4, emoji: '🤮', label: 'Severo' },
-  { level: 5, emoji: '😫', label: 'Extremo' },
+const NAUSEA_OPTIONS = [
+  { level: 1, label: 'Nenhum' },
+  { level: 2, label: 'Leve' },
+  { level: 3, label: 'Moderado' },
+  { level: 4, label: 'Severo' },
 ];
 
-const ENERGY_EMOJIS = [
-  { level: 1, emoji: '😴', label: 'Exausto' },
-  { level: 2, emoji: '🥱', label: 'Baixo' },
-  { level: 3, emoji: '😐', label: 'Normal' },
-  { level: 4, emoji: '⚡', label: 'Bom' },
-  { level: 5, emoji: '🚀', label: 'Alto' },
+const ENERGY_OPTIONS = [
+  { level: 1, label: 'Baixo' },
+  { level: 2, label: 'Normal' },
+  { level: 3, label: 'Bom' },
+  { level: 4, label: 'Alto' },
 ];
 
 const BOWEL_OPTIONS = [
-  { id: 'NORMAL', label: 'Normal 🟢' },
-  { id: 'CONSTIPATED', label: 'Constipado 🟡' },
-  { id: 'LOOSE', label: 'Solto 🔴' },
+  { id: 'NORMAL', label: 'Normal' },
+  { id: 'CONSTIPATED', label: 'Constipado' },
+  { id: 'LOOSE', label: 'Solto' },
 ];
 
 export function QuickCheckIn({ todayLog, isPremium, onSaveCheckIn, onOpenPaywall }) {
   const [nausea, setNausea] = useState(todayLog?.nausea_level || 1);
-  const [energy, setEnergy] = useState(todayLog?.energy_level || 5);
+  const [energy, setEnergy] = useState(todayLog?.energy_level || 3);
   const [bowel, setBowel] = useState(todayLog?.bowel_status || 'NORMAL');
   const [saved, setSaved] = useState(false);
 
@@ -56,87 +54,89 @@ export function QuickCheckIn({ todayLog, isPremium, onSaveCheckIn, onOpenPaywall
   };
 
   return (
-    <Card className="bg-slate-900/60 border-white/10 space-y-4">
+    <Card className="bg-white rounded-[28px] p-5 space-y-4 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-[11px] font-semibold tracking-wider uppercase text-purple-400 block mb-0.5">
-            Check-in Rápido de Hoje
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#2D5B1E] block mb-0.5">
+            Registro Clínico Diário
           </span>
-          <h3 className="text-xl font-bold tracking-tight text-white">Sintomas de Hoje</h3>
+          <h3 className="text-base font-extrabold tracking-tight text-slate-900">Sintomas de Hoje</h3>
         </div>
         {saved && (
-          <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full animate-fade-in">
+          <span className="text-xs font-bold text-[#2D5B1E] flex items-center gap-1 bg-[#E2F1D8] px-3 py-1 rounded-full animate-fade-in shadow-sm">
             <Check className="w-3.5 h-3.5" /> Salvo
           </span>
         )}
       </div>
 
-      {/* Escala de Náusea */}
-      <div className="space-y-2">
-        <div className="flex justify-between text-xs">
-          <span className="font-semibold text-slate-300">Nível de Náusea</span>
-          <span className="text-purple-400 font-bold">{NAUSEA_EMOJIS.find(e => e.level === nausea)?.label}</span>
+      <div className="space-y-3.5 divide-y divide-slate-100 pt-1">
+        {/* Nível de Náusea */}
+        <div className="space-y-2 pt-1">
+          <div className="flex justify-between text-xs">
+            <span className="font-semibold text-slate-500">Nível de Náusea</span>
+            <span className="text-[#2D5B1E] font-bold">{NAUSEA_OPTIONS.find(e => e.level === nausea)?.label || 'Nenhum'}</span>
+          </div>
+          <div className="grid grid-cols-4 gap-1.5">
+            {NAUSEA_OPTIONS.map((item) => (
+              <button
+                key={item.level}
+                type="button"
+                onClick={() => selectNausea(item.level)}
+                className={`py-2 px-1 rounded-full text-xs transition-all text-center ${
+                  nausea === item.level
+                    ? 'bg-[#E2F1D8] text-[#2D5B1E] font-extrabold shadow-sm'
+                    : 'bg-slate-100/70 text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex justify-between items-center bg-slate-950/40 p-2 rounded-2xl border border-white/5">
-          {NAUSEA_EMOJIS.map((item) => (
-            <button
-              key={item.level}
-              type="button"
-              onClick={() => selectNausea(item.level)}
-              className={`w-11 h-11 rounded-full flex flex-col items-center justify-center transition-all ${
-                nausea === item.level
-                  ? 'ring-2 ring-purple-400 bg-purple-500/20 scale-110 shadow-lg shadow-purple-500/20'
-                  : 'hover:bg-slate-800/60 opacity-60 hover:opacity-100'
-              }`}
-            >
-              <span className="text-xl leading-none">{item.emoji}</span>
-            </button>
-          ))}
-        </div>
-      </div>
 
-      {/* Escala de Energia */}
-      <div className="space-y-2">
-        <div className="flex justify-between text-xs">
-          <span className="font-semibold text-slate-300">Nível de Energia</span>
-          <span className="text-teal-400 font-bold">{ENERGY_EMOJIS.find(e => e.level === energy)?.label}</span>
+        {/* Nível de Energia */}
+        <div className="space-y-2 pt-3">
+          <div className="flex justify-between text-xs">
+            <span className="font-semibold text-slate-500">Nível de Energia</span>
+            <span className="text-[#2D5B1E] font-bold">{ENERGY_OPTIONS.find(e => e.level === energy)?.label || 'Normal'}</span>
+          </div>
+          <div className="grid grid-cols-4 gap-1.5">
+            {ENERGY_OPTIONS.map((item) => (
+              <button
+                key={item.level}
+                type="button"
+                onClick={() => selectEnergy(item.level)}
+                className={`py-2 px-1 rounded-full text-xs transition-all text-center ${
+                  energy === item.level
+                    ? 'bg-[#E2F1D8] text-[#2D5B1E] font-extrabold shadow-sm'
+                    : 'bg-slate-100/70 text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex justify-between items-center bg-slate-950/40 p-2 rounded-2xl border border-white/5">
-          {ENERGY_EMOJIS.map((item) => (
-            <button
-              key={item.level}
-              type="button"
-              onClick={() => selectEnergy(item.level)}
-              className={`w-11 h-11 rounded-full flex flex-col items-center justify-center transition-all ${
-                energy === item.level
-                  ? 'ring-2 ring-teal-400 bg-teal-500/20 scale-110 shadow-lg shadow-teal-500/20'
-                  : 'hover:bg-slate-800/60 opacity-60 hover:opacity-100'
-              }`}
-            >
-              <span className="text-xl leading-none">{item.emoji}</span>
-            </button>
-          ))}
-        </div>
-      </div>
 
-      {/* Trânsito Intestinal */}
-      <div className="space-y-2">
-        <span className="text-xs font-semibold text-slate-300 block">Trânsito Intestinal</span>
-        <div className="grid grid-cols-3 gap-2">
-          {BOWEL_OPTIONS.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => selectBowel(opt.id)}
-              className={`py-2 px-3 rounded-2xl text-xs font-semibold border transition-all text-center ${
-                bowel === opt.id
-                  ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 shadow-lg shadow-emerald-500/10'
-                  : 'bg-slate-950/40 text-slate-400 border-white/5 hover:border-slate-700'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+        {/* Trânsito Intestinal */}
+        <div className="space-y-2 pt-3">
+          <span className="text-xs font-semibold text-slate-500 block">Trânsito Intestinal</span>
+          <div className="grid grid-cols-3 gap-1.5">
+            {BOWEL_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => selectBowel(opt.id)}
+                className={`py-2 px-2 rounded-full text-xs transition-all text-center ${
+                  bowel === opt.id
+                    ? 'bg-[#E2F1D8] text-[#2D5B1E] font-extrabold shadow-sm'
+                    : 'bg-slate-100/70 text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -144,18 +144,18 @@ export function QuickCheckIn({ todayLog, isPremium, onSaveCheckIn, onOpenPaywall
       {!isPremium && (
         <div
           onClick={onOpenPaywall}
-          className="relative rounded-2xl border border-white/5 bg-slate-950/80 p-3 cursor-pointer overflow-hidden group hover:border-amber-500/40 transition-all"
+          className="relative rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 cursor-pointer overflow-hidden group hover:bg-slate-50 transition-all mt-2"
         >
-          <div className="filter blur-[3px] opacity-30 select-none pointer-events-none space-y-1 text-[10px]">
+          <div className="filter blur-[3px] opacity-40 select-none pointer-events-none space-y-1 text-[10px]">
             <div className="flex justify-between"><span>Ontem (D+1)</span><span>Náusea: Leve</span><span>Energia: Boa</span></div>
             <div className="flex justify-between"><span>Anteontem (D+0)</span><span>Náusea: Nenhum</span><span>Energia: Alta</span></div>
           </div>
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-[2px] text-center p-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-amber-300 mb-0.5">
-              <Lock className="w-3.5 h-3.5" />
-              <span>Histórico de Sintomas Exclusivo PRO</span>
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/90 text-center p-2">
+            <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#2D5B1E] mb-0.5">
+              <Lock className="w-3.5 h-3.5 text-[#2D5B1E]" />
+              <span>Histórico Clínico de 30 Dias (PRO)</span>
             </div>
-            <span className="text-[10px] text-slate-400">Verifique tendências de colaterais acumulados de 30 dias</span>
+            <span className="text-[10px] font-medium text-slate-400">Acompanhe tendências de efeitos colaterais</span>
           </div>
         </div>
       )}

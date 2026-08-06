@@ -16,23 +16,18 @@ import { Button } from '../ui/Button';
 
 export function OnboardingWelcomePage({ onStartWizard, onLoginClick }) {
   return (
-    <div className="max-w-md mx-auto min-h-screen bg-[#090D16] text-slate-100 flex flex-col justify-between p-4 sm:p-6 relative overflow-hidden">
-      {/* Ambient Light Effects */}
-      <div className="absolute -top-32 -left-32 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 -right-32 w-72 h-72 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-
+    <div className="max-w-md mx-auto min-h-screen bg-[#F6F7F2] text-slate-900 flex flex-col justify-between p-4 sm:p-6 relative overflow-hidden shadow-2xl border-x border-slate-200/50">
       {/* Header Bar */}
-      <header className="flex items-center justify-between pt-2 pb-4 z-10">
+      <header className="flex items-center justify-between pt-2 pb-4 z-10 border-b border-slate-200/60">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-slate-950 font-black text-base shadow-lg shadow-emerald-500/20">
+          <div className="w-9 h-9 rounded-full bg-[#E2F1D8] text-[#2D5B1E] flex items-center justify-center font-black text-base shadow-sm">
             G
           </div>
           <div>
-            <span className="font-extrabold text-white text-base tracking-tight block leading-none">
+            <span className="font-extrabold text-slate-900 text-base tracking-tight block leading-none">
               GLP-1 Companion
             </span>
-            <span className="text-[10px] text-emerald-400 font-semibold uppercase tracking-wider">
+            <span className="text-[10px] text-[#0D9488] font-bold uppercase tracking-wider">
               SaaS PWA Oficial
             </span>
           </div>
@@ -40,7 +35,7 @@ export function OnboardingWelcomePage({ onStartWizard, onLoginClick }) {
 
         <button
           onClick={onLoginClick}
-          className="text-xs font-bold text-slate-300 hover:text-white bg-slate-900/80 border border-white/10 px-3.5 py-1.5 rounded-full transition-all"
+          className="text-xs font-bold text-slate-700 hover:text-slate-900 bg-white border border-slate-200/80 px-3.5 py-1.5 rounded-full transition-all shadow-sm"
         >
           Entrar
         </button>
@@ -52,18 +47,18 @@ export function OnboardingWelcomePage({ onStartWizard, onLoginClick }) {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-emerald-500/20 border border-emerald-500/30 text-emerald-300 px-3 py-1.5 rounded-full text-xs font-semibold shadow-md"
+          className="inline-flex items-center gap-2 bg-[#FDF0A6]/70 border border-amber-200/50 text-slate-800 px-3.5 py-1.5 rounded-full text-xs font-bold shadow-sm"
         >
-          <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+          <Sparkles className="w-3.5 h-3.5 text-amber-700 animate-pulse" />
           <span>Protocolo Clínico para Mounjaro, Ozempic & Wegovy</span>
         </motion.div>
 
         {/* Hero Title & Subtitle */}
         <div className="space-y-3">
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
             Seu Tratamento GLP-1 Seguro, Sem Perda de Massa Magra
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
             Acompanhe o decaimento da dose em tempo real, roteie locais de aplicação para prevenir fibrose e garanta a meta proteica diária anti-sarcopenia.
           </p>
         </div>
@@ -75,76 +70,41 @@ export function OnboardingWelcomePage({ onStartWizard, onLoginClick }) {
             fullWidth
             size="lg"
             onClick={onStartWizard}
-            className="text-slate-950 font-extrabold text-base py-4 shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2 group"
+            className="bg-[#FDF0A6] hover:bg-[#FEE996] text-slate-900 font-extrabold text-base py-4 rounded-full shadow-md flex items-center justify-center gap-2 group"
           >
             <span>Montar Meu Protocolo Personalizado</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Button>
 
-          <p className="text-[11px] text-center text-slate-400 font-medium">
+          <p className="text-[11px] text-center text-slate-500 font-medium">
             ⚡ Diagnóstico gratuito em 2 minutos • Sem cartão de crédito
           </p>
         </div>
 
         {/* 4 Feature Pillars Grid */}
-        <div className="grid grid-cols-2 gap-2.5 pt-2">
-          <div className="bg-slate-950/60 backdrop-blur-md p-3.5 rounded-3xl border border-white/10 space-y-1.5">
-            <div className="p-2 rounded-2xl bg-emerald-500/20 text-emerald-400 w-fit">
+        <div className="grid grid-cols-2 gap-3 pt-2">
+          <div className="bg-white p-4 rounded-[28px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-1.5 border-none">
+            <div className="p-2.5 rounded-full bg-[#E2F1D8] text-[#2D5B1E] w-fit shadow-sm">
               <MapPin className="w-4 h-4" />
             </div>
-            <h4 className="font-bold text-white text-xs">Rotação 21 Dias</h4>
-            <p className="text-[10px] text-slate-400 leading-snug">Prevenção de fibrose e nódulos com mapa corporal 3D.</p>
+            <h4 className="font-extrabold text-slate-900 text-xs">Rotação 21 Dias</h4>
+            <p className="text-[10px] text-slate-500 font-medium leading-snug">Prevenção de fibrose e nódulos com mapa corporal.</p>
           </div>
 
-          <div className="bg-slate-950/60 backdrop-blur-md p-3.5 rounded-3xl border border-white/10 space-y-1.5">
-            <div className="p-2 rounded-2xl bg-teal-500/20 text-teal-400 w-fit">
+          <div className="bg-white p-4 rounded-[28px] shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-1.5 border-none">
+            <div className="p-2.5 rounded-full bg-[#D2F1F4] text-[#134E4A] w-fit shadow-sm">
               <Dumbbell className="w-4 h-4" />
             </div>
-            <h4 className="font-bold text-white text-xs">Anti-Sarcopenia</h4>
-            <p className="text-[10px] text-slate-400 leading-snug">Meta proteica de 1,3g/kg para defesa muscular.</p>
+            <h4 className="font-extrabold text-slate-900 text-xs">Anti-Sarcopenia</h4>
+            <p className="text-[10px] text-slate-500 font-medium leading-snug">Meta proteica diária de 1,3g/kg para músculos.</p>
           </div>
-
-          <div className="bg-slate-950/60 backdrop-blur-md p-3.5 rounded-3xl border border-white/10 space-y-1.5">
-            <div className="p-2 rounded-2xl bg-purple-500/20 text-purple-400 w-fit">
-              <TrendingDown className="w-4 h-4" />
-            </div>
-            <h4 className="font-bold text-white text-xs">Curva Meia-Vida</h4>
-            <p className="text-[10px] text-slate-400 leading-snug">Previsão exata do retorno do apetite pós-dose.</p>
-          </div>
-
-          <div className="bg-slate-950/60 backdrop-blur-md p-3.5 rounded-3xl border border-white/10 space-y-1.5">
-            <div className="p-2 rounded-2xl bg-blue-500/20 text-blue-400 w-fit">
-              <FileText className="w-4 h-4" />
-            </div>
-            <h4 className="font-bold text-white text-xs">Relatório PDF</h4>
-            <p className="text-[10px] text-slate-400 leading-snug">Exportação em 1 toque para seu médico endocrinologista.</p>
-          </div>
-        </div>
-
-        {/* Social Proof Card */}
-        <div className="bg-slate-950/40 backdrop-blur-md p-3.5 rounded-2xl border border-white/5 space-y-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              ))}
-              <span className="text-xs font-bold text-white ml-1">4.9/5.0</span>
-            </div>
-            <span className="text-[10px] font-semibold text-slate-400 uppercase">
-              +4.200 Pacientes Ativos
-            </span>
-          </div>
-
-          <p className="text-xs text-slate-300 italic">
-            "Eliminei a náusea mantendo minha ingestão proteica diária no alvo. O mapa de rotação mudou meu tratamento!"
-          </p>
         </div>
       </main>
 
       {/* Footer Safety Assurance */}
-      <footer className="pt-2 pb-2 z-10 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+      <footer className="pt-2 pb-2 z-10 border-t border-slate-200/60 flex items-center justify-between text-[11px] text-slate-500 font-medium">
         <div className="flex items-center gap-1.5">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          <ShieldCheck className="w-4 h-4 text-[#2D5B1E]" />
           <span>Privacidade HIPAA/LGPD Garantida</span>
         </div>
         <span>v1.0 PWA</span>

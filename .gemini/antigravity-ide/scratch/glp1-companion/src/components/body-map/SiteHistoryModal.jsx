@@ -27,45 +27,45 @@ export function SiteHistoryModal({ isOpen, onClose, selectedSite, onSaveInjectio
     <Modal isOpen={isOpen} onClose={onClose} title={`Protocolo do Local: ${selectedSite.name}`}>
       <div className="space-y-4">
         {/* Banner de Status */}
-        <div className={`p-3.5 rounded-xl border flex items-center justify-between ${
+        <div className={`p-4 rounded-2xl border-none flex items-center justify-between shadow-sm ${
           selectedSite.status === 'RED'
-            ? 'bg-rose-950/40 border-rose-500/30 text-rose-200'
+            ? 'bg-[#FFE5D9] text-[#7C2D12]'
             : selectedSite.status === 'YELLOW'
-            ? 'bg-amber-950/40 border-amber-500/30 text-amber-200'
-            : 'bg-emerald-950/40 border-emerald-500/30 text-emerald-200'
+            ? 'bg-[#FDF0A6] text-slate-900'
+            : 'bg-[#E2F1D8] text-[#2D5B1E]'
         }`}>
           <div>
-            <p className="text-xs uppercase tracking-wider font-semibold opacity-80">Status do Local</p>
-            <h4 className="text-base font-bold">{selectedSite.statusLabel}</h4>
+            <p className="text-[10px] uppercase tracking-wider font-extrabold opacity-75">Status do Local</p>
+            <h4 className="text-base font-extrabold">{selectedSite.statusLabel}</h4>
           </div>
-          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 border border-current">
+          <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-white/80 shadow-sm">
             {selectedSite.daysElapsed === 999 ? 'Nunca Usado' : `há ${selectedSite.daysElapsed} dias`}
           </span>
         </div>
 
         {isLocked && (
-          <div className="bg-rose-500/10 border border-rose-500/20 p-3 rounded-xl flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0" />
-            <p className="text-xs text-rose-300 leading-snug">
+          <div className="bg-[#FFE5D9] p-3.5 rounded-2xl flex items-start gap-2 text-[#7C2D12] shadow-sm">
+            <AlertCircle className="w-4 h-4 text-[#7C2D12] mt-0.5 flex-shrink-0" />
+            <p className="text-xs font-semibold leading-snug">
               Este local foi utilizado há menos de 7 dias. Para prevenir lipohipertrofia e tecido cicatricial, escolha um local VERDE.
             </p>
           </div>
         )}
 
         {/* Formulário de Registro */}
-        <div className="space-y-3 pt-2">
+        <div className="space-y-3 pt-1">
           <div>
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-1">Nível de Dor (1 = Sem dor, 5 = Severa)</label>
+            <label className="text-xs font-extrabold text-slate-400 uppercase tracking-wider block mb-1.5">Nível de Dor (1 = Sem dor, 5 = Severa)</label>
             <div className="grid grid-cols-5 gap-1.5">
               {[1, 2, 3, 4, 5].map((lvl) => (
                 <button
                   key={lvl}
                   type="button"
                   onClick={() => setPainLevel(lvl)}
-                  className={`py-2 rounded-xl text-sm font-bold border transition-all ${
+                  className={`py-2.5 rounded-full text-sm font-extrabold transition-all ${
                     painLevel === lvl
-                      ? 'bg-emerald-500 text-slate-950 border-emerald-400'
-                      : 'bg-slate-850 text-slate-300 border-slate-800'
+                      ? 'bg-[#E2F1D8] text-[#2D5B1E] shadow-sm'
+                      : 'bg-[#F6F7F2] text-slate-600 hover:bg-slate-100'
                   }`}
                 >
                   {lvl}
@@ -74,32 +74,32 @@ export function SiteHistoryModal({ isOpen, onClose, selectedSite, onSaveInjectio
             </div>
           </div>
 
-          <div className="flex items-center justify-between bg-slate-850 p-3 rounded-xl border border-slate-800">
+          <div className="flex items-center justify-between bg-[#F6F7F2] p-3.5 rounded-2xl border-none">
             <div>
-              <h5 className="text-xs font-semibold text-white">Presença de Hematoma / Mancha?</h5>
-              <p className="text-[11px] text-slate-400">Marcar se houver roxo ou hematoma local</p>
+              <h5 className="text-xs font-extrabold text-slate-900">Presença de Hematoma / Mancha?</h5>
+              <p className="text-[11px] font-medium text-slate-500">Marcar se houver roxo ou hematoma local</p>
             </div>
             <button
               type="button"
               onClick={() => setHasBruise(!hasBruise)}
-              className={`w-12 h-6 rounded-full transition-colors relative ${
-                hasBruise ? 'bg-rose-500' : 'bg-slate-700'
+              className={`w-11 h-6 rounded-full transition-colors relative p-0.5 ${
+                hasBruise ? 'bg-rose-500' : 'bg-slate-300'
               }`}
             >
-              <span className={`w-5 h-5 rounded-full bg-white absolute top-0.5 transition-all ${
-                hasBruise ? 'right-0.5' : 'left-0.5'
+              <span className={`w-5 h-5 rounded-full bg-white transition-transform inline-block ${
+                hasBruise ? 'translate-x-5' : 'translate-x-0'
               }`} />
             </button>
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-1">Notas da Aplicação</label>
+            <label className="text-xs font-extrabold text-slate-400 uppercase tracking-wider block mb-1.5">Notas da Aplicação</label>
             <textarea
               rows="2"
               placeholder="Ex: Aplicação a 45 graus, área limpa com álcool..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full bg-slate-850 border border-slate-800 rounded-xl p-3 text-white text-xs placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-[#F6F7F2] border-none rounded-2xl p-3.5 text-slate-900 text-xs font-medium placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FDF0A6]"
             />
           </div>
         </div>

@@ -117,7 +117,6 @@ export function LandingQuizPage({ onStartWizard, onLoginClick }) {
     if (currentStep < QUIZ_STEPS.length - 1) {
       setCurrentStep((prev) => prev + 1);
     } else {
-      // Salvar respostas preliminares no perfil
       updateProfile({
         currentMedication: newAnswers.medication !== 'STARTING' ? newAnswers.medication : 'MOUNJARO',
         mainGoals: [newAnswers.goal, newAnswers.painPoint],
@@ -135,22 +134,23 @@ export function LandingQuizPage({ onStartWizard, onLoginClick }) {
   };
 
   return (
-    <div className="max-w-md mx-auto min-h-screen bg-[#090D16] text-slate-100 relative pb-12 shadow-2xl overflow-x-hidden px-4 pt-4 font-sans">
+    <div className="max-w-md mx-auto min-h-screen bg-[#F6F7F2] text-slate-900 relative pb-12 shadow-2xl border-x border-slate-200/50 overflow-x-hidden px-4 pt-4 font-sans">
       {/* TOP HEADER BAR */}
-      <header className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
-        <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-slate-950 font-black text-sm shadow-md shadow-emerald-500/20">
+      <header className="flex items-center justify-between pb-4 border-b border-slate-200/60 mb-4">
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-full bg-[#E2F1D8] text-slate-900 flex items-center justify-center font-black text-sm shadow-sm">
             G
           </div>
           <div>
-            <h1 className="text-sm font-extrabold text-white tracking-tight leading-none">GLP-1 Companion</h1>
-            <span className="text-[10px] text-emerald-400 font-semibold">Protocolo Personalizado</span>
+            <h1 className="text-sm font-extrabold text-slate-900 tracking-tight leading-none">GLP-1 Companion</h1>
+            <span className="text-[10px] text-[#0D9488] font-bold">Protocolo Personalizado</span>
           </div>
         </div>
 
         <button
+          type="button"
           onClick={onLoginClick}
-          className="text-xs font-semibold text-slate-300 hover:text-white bg-slate-900 border border-white/10 px-3 py-1.5 rounded-full transition-all"
+          className="text-xs font-extrabold text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 px-4 py-1.5 rounded-full transition-all shadow-sm"
         >
           Entrar
         </button>
@@ -164,53 +164,51 @@ export function LandingQuizPage({ onStartWizard, onLoginClick }) {
           className="space-y-6 pt-2"
         >
           {/* Social Proof Badge */}
-          <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-300 shadow-sm">
-            <span className="text-amber-400 font-bold">⭐ 4.9/5</span>
+          <div className="inline-flex items-center gap-2 bg-[#FDF0A6] px-3.5 py-1.5 rounded-full text-xs font-extrabold text-slate-900 shadow-sm">
+            <span className="text-slate-900 font-extrabold">⭐ 4.9/5</span>
             <span className="text-slate-400">•</span>
             <span>+4.200 pacientes acompanhados</span>
           </div>
 
           {/* Headlines */}
           <div className="space-y-3">
-            <h2 className="text-2xl font-black text-white tracking-tight leading-tight">
-              Acelere seus resultados com <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">GLP-1</span> e proteja sua massa magra.
+            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Acelere seus resultados com <span className="bg-[#E2F1D8] text-slate-900 px-2 py-0.5 rounded-xl">GLP-1</span> e proteja sua massa magra.
             </h2>
-            <p className="text-sm text-slate-300 leading-relaxed font-medium">
+            <p className="text-xs text-slate-500 leading-relaxed font-medium">
               Descubra em 1 minuto o seu protocolo ideal de proteína, curva de meia-vida e rotação de injeção.
             </p>
           </div>
 
-          {/* Key Value Bullets */}
-          <div className="bg-slate-900/60 border border-white/10 rounded-3xl p-4 space-y-3 shadow-lg">
+          {/* Key Value Bullets wrapped in white rounded container rounded-[32px] */}
+          <div className="bg-white rounded-[32px] p-5 space-y-4 shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-none">
             {[
-              { icon: ShieldCheck, title: 'Prevenção de Sarcopenia', desc: 'Cálculo da meta diária de 1,3g/kg de proteína anti-flacidez' },
-              { icon: Clock, title: 'Previsão do Retorno da Fome', desc: 'Gráfico de meia-vida com janela de término da medicação' },
-              { icon: Target, title: 'Rotação Corporal em 21 Dias', desc: 'Mapa anatômico interativo para evitar acúmulo de tecido fibroso' },
+              { icon: ShieldCheck, title: 'Prevenção de Sarcopenia', desc: 'Cálculo da meta diária de 1,3g/kg de proteína anti-flacidez', bg: 'bg-[#D2F1F4]', text: 'text-slate-900' },
+              { icon: Clock, title: 'Previsão do Retorno da Fome', desc: 'Gráfico de meia-vida com janela de término da medicação', bg: 'bg-[#E2F1D8]', text: 'text-slate-900' },
+              { icon: Target, title: 'Rotação Corporal em 21 Dias', desc: 'Mapa anatômico interativo para evitar acúmulo de tecido fibroso', bg: 'bg-[#FDF0A6]', text: 'text-slate-900' },
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-3 text-xs">
-                <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 flex-shrink-0 mt-0.5">
+                <div className={`p-2.5 rounded-full ${item.bg} ${item.text} flex-shrink-0 mt-0.5 shadow-sm`}>
                   <item.icon className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-white text-xs">{item.title}</h4>
-                  <p className="text-[11px] text-slate-400 leading-tight">{item.desc}</p>
+                  <h4 className="font-extrabold text-slate-900 text-xs">{item.title}</h4>
+                  <p className="text-[11px] text-slate-500 font-medium leading-tight">{item.desc}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Primary CTA Button */}
+          {/* Primary CTA Button: Butter Yellow */}
           <div className="space-y-2 pt-2">
-            <Button
-              variant="primary"
-              fullWidth
-              size="lg"
+            <button
+              type="button"
               onClick={() => setQuizStarted(true)}
-              className="text-slate-950 font-extrabold text-base py-4 shadow-xl shadow-emerald-500/25 group"
+              className="w-full bg-[#FDF0A6] hover:bg-[#f6e790] text-slate-900 font-extrabold text-base py-4 px-6 rounded-full flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.98]"
             >
               <span>Criar Meu Protocolo Personalizado</span>
-              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
+              <ArrowRight className="w-5 h-5 ml-1" />
+            </button>
             <p className="text-[11px] text-center text-slate-400 font-medium">
               ⚡ Teste diagnóstico rápido e gratuito • 100% online
             </p>
@@ -231,63 +229,67 @@ export function LandingQuizPage({ onStartWizard, onLoginClick }) {
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
               <button
+                type="button"
                 onClick={handleBackStep}
-                className="flex items-center gap-1 text-slate-400 hover:text-white transition-colors font-medium"
+                className="flex items-center gap-1 text-slate-500 hover:text-slate-900 transition-colors font-extrabold"
               >
                 <ChevronLeft className="w-4 h-4" /> Voltar
               </button>
-              <span className="font-bold text-emerald-400">
+              <span className="font-extrabold text-slate-900">
                 Passo {currentStep + 1} de {QUIZ_STEPS.length}
               </span>
             </div>
 
-            <div className="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-white/5">
+            <div className="w-full bg-[#F4F5F0] rounded-full h-2 overflow-hidden">
               <div
-                className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full transition-all duration-300"
+                className="bg-slate-900 h-full rounded-full transition-all duration-300"
                 style={{ width: `${((currentStep + 1) / QUIZ_STEPS.length) * 100}%` }}
               />
             </div>
           </div>
 
-          {/* Step Header */}
-          <div className="space-y-1">
-            <h3 className="text-xl font-extrabold text-white tracking-tight">
-              {QUIZ_STEPS[currentStep].title}
-            </h3>
-            <p className="text-xs text-slate-400">
-              {QUIZ_STEPS[currentStep].subtitle}
-            </p>
-          </div>
+          {/* Main Question wrapped in white rounded-[32px] container */}
+          <div className="bg-white rounded-[32px] p-6 space-y-5 shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-none">
+            <div className="space-y-1">
+              <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">
+                {QUIZ_STEPS[currentStep].title}
+              </h3>
+              <p className="text-xs text-slate-400 font-medium">
+                {QUIZ_STEPS[currentStep].subtitle}
+              </p>
+            </div>
 
-          {/* Options Grid */}
-          <div className="space-y-2.5">
-            {QUIZ_STEPS[currentStep].options.map((option) => {
-              const Icon = option.icon;
-              return (
-                <button
-                  key={option.id}
-                  onClick={() => handleSelectOption(option.id)}
-                  className="w-full bg-slate-900/80 hover:bg-slate-800 border border-white/10 hover:border-emerald-500/50 p-4 rounded-2xl flex items-center justify-between text-left transition-all active:scale-[0.99] group shadow-md"
-                >
-                  <div className="flex items-center gap-3">
-                    {Icon && (
-                      <div className="p-2.5 rounded-xl bg-slate-800 group-hover:bg-emerald-500/20 text-emerald-400 transition-colors">
-                        <Icon className="w-4 h-4" />
-                      </div>
+            {/* Options Grid */}
+            <div className="space-y-2.5">
+              {QUIZ_STEPS[currentStep].options.map((option) => {
+                const Icon = option.icon;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => handleSelectOption(option.id)}
+                    className="w-full bg-[#F4F5F0] hover:bg-[#E2F1D8] border border-transparent hover:border-[#2D5B1E] p-4 rounded-full flex items-center justify-between text-left transition-all active:scale-[0.99] group shadow-sm"
+                  >
+                    <div className="flex items-center gap-3">
+                      {Icon && (
+                        <div className="p-2.5 rounded-full bg-white text-slate-800 shadow-sm group-hover:bg-[#E2F1D8] transition-colors">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                      )}
+                      <span className="font-extrabold text-sm text-slate-900 group-hover:text-slate-900 transition-colors">
+                        {option.label}
+                      </span>
+                    </div>
+
+                    {option.badge && (
+                      <span className="text-[10px] font-extrabold uppercase bg-[#FDF0A6] text-slate-900 px-2.5 py-0.5 rounded-full">
+                        {option.badge}
+                      </span>
                     )}
-                    <span className="font-bold text-sm text-white group-hover:text-emerald-300 transition-colors">
-                      {option.label}
-                    </span>
-                  </div>
-
-                  {option.badge && (
-                    <span className="text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-                      {option.badge}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </motion.div>
       )}
@@ -300,19 +302,19 @@ export function LandingQuizPage({ onStartWizard, onLoginClick }) {
           className="space-y-6 pt-8 text-center"
         >
           <div className="relative w-20 h-20 mx-auto">
-            <div className="w-20 h-20 rounded-full border-4 border-emerald-500/20 border-t-emerald-400 animate-spin" />
-            <div className="absolute inset-0 flex items-center justify-center text-emerald-400 font-extrabold text-sm">
+            <div className="w-20 h-20 rounded-full border-4 border-slate-200 border-t-slate-900 animate-spin" />
+            <div className="absolute inset-0 flex items-center justify-center text-slate-900 font-extrabold text-sm">
               {analysisProgress}%
             </div>
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-lg font-extrabold text-white">Analisando dosagem e perfil metabólico...</h3>
-            <p className="text-xs text-slate-400">Criando sua curva personalizada de meia-vida e rotação de injeção</p>
+            <h3 className="text-lg font-extrabold text-slate-900">Analisando dosagem e perfil metabólico...</h3>
+            <p className="text-xs text-slate-400 font-medium">Criando sua curva personalizada de meia-vida e rotação de injeção</p>
           </div>
 
           {/* Checklist Animation */}
-          <div className="bg-slate-900/80 border border-white/10 rounded-3xl p-5 space-y-3 text-left shadow-xl">
+          <div className="bg-white rounded-[32px] p-6 space-y-3.5 text-left shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-none">
             {[
               'Curva de meia-vida calculada',
               'Meta proteica anti-sarcopenia definida',
@@ -320,11 +322,11 @@ export function LandingQuizPage({ onStartWizard, onLoginClick }) {
             ].map((text, idx) => (
               <div key={idx} className="flex items-center gap-3 text-xs">
                 <div className={`w-5 h-5 rounded-full flex items-center justify-center transition-all ${
-                  checklist[idx] ? 'bg-emerald-500 text-slate-950 font-bold scale-110' : 'bg-slate-800 text-slate-600'
+                  checklist[idx] ? 'bg-[#E2F1D8] text-slate-900 font-extrabold scale-110 shadow-sm' : 'bg-[#F4F5F0] text-slate-400'
                 }`}>
                   {checklist[idx] ? <CheckCircle2 className="w-3.5 h-3.5" /> : '•'}
                 </div>
-                <span className={`font-medium ${checklist[idx] ? 'text-white' : 'text-slate-500'}`}>
+                <span className={`font-semibold ${checklist[idx] ? 'text-slate-900' : 'text-slate-400'}`}>
                   {text}
                 </span>
               </div>
@@ -340,45 +342,43 @@ export function LandingQuizPage({ onStartWizard, onLoginClick }) {
           animate={{ opacity: 1, y: 0 }}
           className="space-y-4 pt-2"
         >
-          <Card className="bg-gradient-to-br from-emerald-950/60 to-slate-900/90 border-emerald-500/40 space-y-3 text-center p-5 shadow-2xl">
-            <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-xl font-black">
+          <div className="bg-[#E2F1D8] text-slate-900 rounded-[32px] p-6 space-y-4 text-center shadow-[0_10px_30px_rgba(0,0,0,0.03)] border-none">
+            <div className="w-12 h-12 rounded-full bg-white text-slate-900 flex items-center justify-center mx-auto text-xl font-extrabold shadow-sm">
               ✓
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 block mb-1">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700 block mb-1">
                 Análise Metabólica Concluída
               </span>
-              <h3 className="text-lg font-black text-white">
+              <h3 className="text-lg font-extrabold text-slate-900">
                 Sua análise está pronta! Desbloqueie seu protocolo completo abaixo.
               </h3>
             </div>
 
-            <div className="bg-slate-950/80 border border-white/10 rounded-2xl p-3 text-left space-y-2 text-xs">
-              <div className="flex justify-between border-b border-white/10 pb-1.5">
-                <span className="text-slate-400">Medicação Selecionada:</span>
-                <span className="font-bold text-emerald-400">{answers.medication || 'GLP-1'}</span>
+            <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-4 text-left space-y-2 text-xs shadow-sm">
+              <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                <span className="text-slate-500 font-medium">Medicação Selecionada:</span>
+                <span className="font-extrabold text-[#0D9488]">{answers.medication || 'GLP-1'}</span>
               </div>
-              <div className="flex justify-between border-b border-white/10 pb-1.5">
-                <span className="text-slate-400">Meta Principal:</span>
-                <span className="font-bold text-white">Preservar Massa Magra</span>
+              <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                <span className="text-slate-500 font-medium">Meta Principal:</span>
+                <span className="font-extrabold text-slate-900">Preservar Massa Magra</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Status do Rotação:</span>
-                <span className="font-bold text-teal-300">Mapa 8 Zonas Pronto</span>
+                <span className="text-slate-500 font-medium">Status da Rotação:</span>
+                <span className="font-extrabold text-[#0D9488]">Mapa 8 Zonas Pronto</span>
               </div>
             </div>
 
-            <Button
-              variant="primary"
-              fullWidth
-              size="lg"
+            <button
+              type="button"
               onClick={() => setPaywallOpen(true)}
-              className="text-slate-950 font-extrabold text-sm py-3.5"
+              className="w-full bg-[#FDF0A6] hover:bg-[#f6e790] text-slate-900 font-extrabold text-sm py-4 px-6 rounded-full flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.98]"
             >
-              <Lock className="w-4 h-4 mr-2" />
+              <Lock className="w-4 h-4" />
               <span>Desbloquear Protocolo Completo</span>
-            </Button>
-          </Card>
+            </button>
+          </div>
         </motion.div>
       )}
 
@@ -387,10 +387,10 @@ export function LandingQuizPage({ onStartWizard, onLoginClick }) {
         isOpen={paywallOpen}
         onClose={() => {
           setPaywallOpen(false);
-          // Caso feche o modal, permite navegar para onboarding ou dashboard
           if (onStartWizard) onStartWizard();
         }}
       />
     </div>
   );
 }
+
